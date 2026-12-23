@@ -72,6 +72,7 @@ window.addEventListener('scroll', function() {
     .then(function(res) {
       if (res.ok) {
         success.style.display = 'block';
+        document.dispatchEvent(new CustomEvent('ziloof:lead', { detail: { form_name: 'contact' } }));
         form.reset();
         msgArea.value = ''; // reset modified field
       } else {

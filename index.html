@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQP49QF4');</script>
-<!-- End Google Tag Manager -->
 <meta charset="UTF-8" />
 <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
 <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico" />
@@ -36,14 +29,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=31">
+<link rel="stylesheet" href="css/style.css?v=32">
 </head>
 
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQP49QF4"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <!-- ══ HEADER / NAV ══ -->
 <header>
@@ -69,7 +58,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a href="https://www.youtube.com/@ziloofenterprises/videos" class="social-icon-link" aria-label="Ziloof on YouTube (opens in new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
 <a href="https://wa.me/919540876207?text=Hello+Ziloof%21+I%27d+like+to+place+an+order" class="social-icon-link" aria-label="Order Ziloof on WhatsApp (opens in new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.073-1.117l-.292-.174-3.034.864.876-3.153-.19-.305A7.94 7.94 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8zm4.406-5.843c-.242-.121-1.432-.707-1.654-.787-.222-.08-.383-.121-.545.121-.16.242-.625.787-.766.948-.14.162-.283.183-.524.061-.242-.122-1.021-.376-1.944-1.198-.719-.641-1.204-1.432-1.345-1.674-.14-.242-.015-.373.106-.494.108-.109.242-.283.363-.425.121-.14.16-.242.242-.403.08-.162.04-.303-.02-.424-.061-.121-.545-1.314-.747-1.8-.196-.47-.396-.407-.545-.414l-.464-.008c-.162 0-.424.061-.646.303-.222.242-.848.828-.848 2.021 0 1.193.868 2.346.99 2.508.12.162 1.71 2.61 4.142 3.66.58.25 1.032.398 1.385.51.582.185 1.111.159 1.53.097.467-.07 1.432-.585 1.635-1.15.2-.566.2-1.051.14-1.15-.061-.1-.222-.162-.464-.283z"/></svg></a>
         </div>
-        <a href="#buy-now" class="btn nav-buy">Buy Now</a>
+        <a href="#buy-now" class="btn nav-buy" data-event="explore_products">Buy Now</a>
       </div>
       <button class="hamburger" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -93,7 +82,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </p>
       <p class="hero-sub">Pure by nature. Rich in tradition.<br>Made for your kitchen.</p>
       <div class="hero-actions">
-        <a href="#buy-now" class="btn hero-buy">Buy Now</a>
+        <a href="#buy-now" class="btn hero-buy" data-event="explore_products" data-cta-location="homepage_hero">Buy Now</a>
       </div>
     </div>
     <div class="hero-right">
@@ -135,15 +124,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <!-- ══ THE SINGLE PRESS DIFFERENCE ══ -->
-<section class="sp" id="single-press-difference" aria-labelledby="sp-title">
+<section class="sp" id="single-press-difference" data-cta-location="single_press_section" aria-labelledby="sp-title">
   <div class="sp-intro">
     <div class="wrap sp-intro-grid">
-      <div class="sp-copy">
+      <div class="sp-copy" data-view-event="single_press_section_view">
         <div class="eyebrow">The Ziloof Difference</div>
         <h2 id="sp-title">Is your mustard oil <span class="sp-gold">pressed only once</span>?</h2>
         <p class="sp-statement">One Press. Nothing More.</p>
         <p class="sp-desc">At Ziloof, carefully selected mustard seeds are cold pressed just once. We choose not to re-press the leftover seed cake to extract additional oil.</p>
-        <a href="#buy-now" class="btn sp-cta" data-sp-event="single_press_shop_click">Explore Ziloof Mustard Oils</a>
+        <a href="#buy-now" class="btn sp-cta" data-event="explore_products">Explore Ziloof Mustard Oils</a>
       </div>
       <figure class="sp-visual">
         <img src="images/ziloof-mustard-oil-extraction.webp" srcset="images/ziloof-mustard-oil-extraction-640.webp 640w, images/ziloof-mustard-oil-extraction.webp 1200w" sizes="(max-width:900px) 92vw, 520px" width="1200" height="900" alt="Golden mustard oil flowing into a glass bowl beside yellow mustard seeds." loading="lazy" decoding="async">
@@ -197,8 +186,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sp-closing">One Press. Nothing More.</p>
       </div>
       <div class="sp-philosophy-actions">
-        <a href="#buy-now" class="btn sp-cta" data-sp-event="single_press_shop_click">Explore Ziloof Mustard Oils</a>
-        <a href="/why-single-pressed-mustard-oil" class="sp-btn-quiet" data-sp-event="single_press_learn_more_click">Why Single Pressing Matters</a>
+        <a href="#buy-now" class="btn sp-cta" data-event="explore_products">Explore Ziloof Mustard Oils</a>
+        <a href="/why-single-pressed-mustard-oil" class="sp-btn-quiet" data-event="single_press_learn_more">Why Single Pressing Matters</a>
       </div>
     </div>
   </div>
@@ -206,7 +195,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <!-- ══ BUY NOW ══ -->
-<section class="buy-now" id="buy-now" aria-labelledby="buy-now-title">
+<section class="buy-now" id="buy-now" data-cta-location="buy_now_section" aria-labelledby="buy-now-title">
   <div class="wrap">
     <div class="buy-now-head">
       <div class="eyebrow">Easy Ways to Buy</div>
@@ -218,7 +207,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="buy-card-logo"><svg viewBox="0 0 24 24" role="img" aria-label="Amazon" xmlns="http://www.w3.org/2000/svg"><path fill="#111" d="M.045 18.02q.107-.174.348-.022q5.455 3.165 11.87 3.166q4.278-.001 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13c.226-.088.39-.046.525.13c.12.174.09.336-.12.48c-.256.19-.6.41-1.006.654q-1.867 1.113-4.185 1.726a17.6 17.6 0 0 1-10.951-.577a17.9 17.9 0 0 1-5.43-3.35q-.15-.113-.151-.22c0-.047.021-.09.051-.13zm6.565-6.218q0-1.507.743-2.577c.495-.71 1.17-1.25 2.04-1.615c.796-.335 1.756-.575 2.912-.72c.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875c-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46c-.35.27-.575.63-.675 1.096c-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39c0-.046.007-.09.022-.15q.372-1.935 1.82-2.88c.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29c.135.15.27.3.405.48c.12.165.224.314.283.45c.075.134.15.33.195.57c.06.254.105.42.135.51c.03.104.062.3.076.615c.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036q.157.471.315.674l.51.674q.136.204.136.36q0 .181-.18.314c-1.2 1.05-1.86 1.62-1.963 1.71q-.247.203-.63.045a6 6 0 0 1-.526-.496l-.31-.347a9 9 0 0 1-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665c-.494.15-1.093.227-1.83.227c-1.11 0-2.04-.343-2.76-1.034c-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438q-.001.848.425 1.364c.285.34.675.512 1.155.512c.045 0 .106-.007.195-.02c.09-.016.134-.023.166-.023c.614-.16 1.08-.553 1.424-1.178c.165-.28.285-.58.36-.91c.09-.32.12-.59.135-.8c.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18c-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17q.544-.365 1.05-.5a8 8 0 0 1 1.612-.24c.14-.012.28 0 .41.03c.65.06 1.05.168 1.172.33c.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8q-.418 1.034-1.156 1.68q-.11.09-.197.09c-.03 0-.06 0-.09-.012c-.09-.044-.107-.12-.064-.24c.54-1.26.806-2.143.806-2.64c0-.15-.03-.27-.087-.344c-.145-.166-.55-.257-1.224-.257q-.364 0-.87.046c-.363.045-.7.09-1 .135q-.134 0-.18-.044c-.03-.03-.036-.047-.02-.077c0-.017.006-.03.02-.063v-.06z"/></svg></span>
         <span class="buy-card-cta">Buy on Amazon &rarr;</span>
       </a>
-      <a href="https://www.meesho.com/ziloof-gold-reserve-yellow-mustard-oil-1-litre/p/ice0wt" class="buy-card buy-card--meesho" target="_blank" rel="noopener noreferrer" aria-label="Buy Ziloof Gold Reserve on Meesho (opens in new tab)">
+      <a href="https://www.meesho.com/ziloof-gold-reserve-yellow-mustard-oil-1-litre/p/ice0wt" class="buy-card buy-card--meesho" data-product-group="ZLF-MO-Y" data-variant="yellow" data-size="1L" data-pack="1" data-sku="ZLF-MO-Y-1L" target="_blank" rel="noopener noreferrer" aria-label="Buy Ziloof Gold Reserve on Meesho (opens in new tab)">
         <span class="buy-card-logo"><img src="images/logo-meesho-128.webp" width="128" height="128" alt="Meesho" loading="lazy" decoding="async"></span>
         <span class="buy-card-cta">Buy on Meesho &rarr;</span>
       </a>
@@ -265,7 +254,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <!-- ══ WHY ZILOOF ══ -->
-<section class="section why-ziloof" id="quality">
+<section class="section why-ziloof" id="quality" data-cta-location="why_ziloof_section">
   <div class="wrap">
     <div class="eyebrow" style="text-align:center">Why Ziloof</div>
     <h2 style="text-align:center">Pure by nature. Honest by choice.</h2>
@@ -281,7 +270,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <h3>Single Cold Pressed</h3>
         <p>Pressed once to lock in bold aroma, flavor and natural character.</p>
-        <a href="/why-single-pressed-mustard-oil" class="sp-textlink" data-sp-event="single_press_learn_more_click">What is single pressed?</a>
+        <a href="/why-single-pressed-mustard-oil" class="sp-textlink" data-event="single_press_learn_more">What is single pressed?</a>
       </div>
 
       <div class="why-item">
@@ -509,8 +498,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<script src="js/main.js"></script>
-<script src="js/single-press.js" defer></script>
+<script src="js/main.js?v=2"></script>
+<script src="/js/analytics.js?v=2" defer></script>
 
 <!-- ══ FOOTER ══ -->
 <footer class="site-footer">
@@ -526,6 +515,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#our-story">Our Story</a>
       <a href="#uses">Uses</a>
       <a href="#contact-us">Contact</a>
+      <a href="/privacy">Privacy</a>
     </nav>
     </div>
     <div class="footer-contact">
