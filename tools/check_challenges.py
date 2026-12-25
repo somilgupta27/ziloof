@@ -5,34 +5,60 @@ import datetime, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 data = json.loads((ROOT / "data/challenges.json").read_text(encoding="utf-8"))
 errors, seen = [], set()
+
+
+def merge(a, b):
+    out = {**a, **b}
+    for k in ("solution", "poll", "sharing"):
+        if k in a or k in b:
+            out[k] = {**a.get(k, {}), **b.get(k, {})}
+    return out
+
+
+def files(value):
+    return [value] if isinstance(value, str) else value or []
+
+
 for raw in data["challenges"]:
-    c = {**data.get("defaults", {}), **data.get("categories", {}).get(raw.get("category"), {}), **raw}
+    c = merge(merge(data.get("defaults", {}), data.get("categories", {}).get(raw.get("category"), {})), raw)
     cid = c.get("id", "(no id)")
+    bad = lambda message: errors.append(f"{cid}: {message}")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", cid) or re.search(r"\d{7,}", cid.replace("-", "")):
-        errors.append(f"{cid}: id must be lower-case words and numbers joined by hyphens")
+        bad("id must be lower-case words and numbers joined by hyphens")
     if cid in seen:
-        errors.append(f"{cid}: duplicate id")
+        bad("duplicate id")
     seen.add(cid)
-    for key in ("title", "category", "publishedDate", "status", "challengeImage", "solutionImage"):
+    for key in ("title", "category", "publishedDate", "status"):
         if not c.get(key):
-            errors.append(f"{cid}: missing {key}")
+            bad(f"missing {key}")
     if c.get("status") not in ("draft", "published"):
-        errors.append(f"{cid}: status must be draft or published")
+        bad("status must be draft or published")
     try:
         datetime.date.fromisoformat(c.get("publishedDate", ""))
     except ValueError:
-        errors.append(f"{cid}: publishedDate must be YYYY-MM-DD")
-    if c.get("productReference") not in data.get("products", {}):
-        errors.append(f"{cid}: unknown productReference")
+        bad("publishedDate must be YYYY-MM-DD")
+    if not (c.get("challengeImage") or c.get("question")):
+        bad("needs challengeImage or question")
+    if not (c.get("solutionImage") or c.get("solution", {}).get("description")):
+        bad("needs solutionImage or solution.description")
+    if c.get("featuredProduct") and c["featuredProduct"] not in data.get("products", {}):
+        bad("unknown featuredProduct")
+    f = c.get("solutionFocus")
+    if f and not (0 <= f.get("x", -1) <= 1 and 0 <= f.get("y", -1) <= 1 and 1 <= f.get("zoom", 3) <= 10):
+        bad("solutionFocus needs x and y from 0 to 1, zoom from 1 to 10")
+    poll = c.get("poll")
+    if poll and poll.get("enabled", True):
+        ids = [o.get("id") for o in poll.get("options", [])]
+        if not poll.get("question") or len(ids) < 2 or len(set(ids)) != len(ids) or not all(
+                re.fullmatch(r"[a-z0-9_]+", i or "") for i in ids):
+            bad("poll needs a question and at least two options with different lower_case ids")
     if c.get("status") == "published":
         for key in ("challengeImage", "solutionImage", "thumbnail"):
-            value = c.get(key) or []
-            for src in [value] if isinstance(value, str) else value:
+            for src in files(c.get(key)):
                 if not (ROOT / src.lstrip("/")).is_file():
-                    errors.append(f"{cid}: image not found: {src}")
-        for key in ("challengeAlt", "solutionAlt"):
-            if not c.get(key):
-                errors.append(f"{cid}: missing {key}")
+                    bad(f"image not found: {src}")
+            if files(c.get(key)) and key != "thumbnail" and not c.get(key.replace("Image", "Alt")):
+                bad(f"missing {key.replace('Image', 'Alt')}")
 
 # The Challenge Club stays unlisted
 for f in [*ROOT.glob("*.html"), ROOT / "sitemap.xml", ROOT / "js/main.js"]:
