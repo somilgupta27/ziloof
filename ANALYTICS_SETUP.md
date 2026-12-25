@@ -12,7 +12,7 @@ This file is published with the site (the whole repo is), so keep secrets out of
   No `noscript` iframe, because it cannot respect consent.
 
 ## Adding a page
-Put `<script src="/js/analytics.js?v=2" defer></script>` in `<head>`. Include `.footer-nav` with a `/privacy` link; Cookie settings is added by script.
+Put `<script src="/js/analytics.js?v=3" defer></script>` in `<head>`. Include `.footer-nav` with a `/privacy` link; Cookie settings is added by script.
 Raise `?v=` on any script you change, because `/js` is cached for a day.
 Add `data-unverified-listing` to a product link whose destination is not confirmed: no product details are sent for it.
 Markup the module reads:
@@ -50,6 +50,8 @@ Marketplace, WhatsApp and social links are detected by their address.
 Product fields: product_type, product_variant, bottle_size, pack_quantity, sku, product_group_id.
 They are sent only where the page or a verified link identifies the product. No Amazon or Blinkit link carries any.
 CTA locations: homepage_hero, header_buy_now, header, single_press_section, educational_page, product_card, buy_now_section, why_ziloof_section, contact_form, footer, other.
+Challenge Club events and parameters (`/challenges/`): see `docs/CHALLENGE_CLUB.md`.
+
 Reserved for later: product_details, sticky_buy_bar. No price is sent because the site shows none.
 
 ## Consent and privacy
@@ -78,9 +80,9 @@ GTM only on the live hostnames after consent, so the tag needs no hostname trigg
 ### 2. Import (not yet import-tested)
 1. Admin > Export container, as a backup.
 2. Admin > Import container > `gtm/ziloof-gtm-import.json` > **your current workspace** (so the existing tag stays) > **Merge** > **Rename conflicting**. Never Overwrite.
-3. The preview of changes should show 5 tags, 5 triggers and 14 variables added, nothing modified or deleted.
+3. The preview of changes should show 6 tags, 6 triggers and 24 variables added, nothing modified or deleted.
 4. Variables > `CONST – GA4 Measurement ID`: enter the same ID as the base tag.
-5. The five event tags arrive paused. Unpause them.
+5. The six event tags arrive paused. Unpause them.
 
 | Tag (GA4 event, name `{{Event}}`) | Custom Event trigger | Events |
 |---|---|---|

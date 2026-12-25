@@ -1,5 +1,5 @@
 // Ziloof analytics: consent banner, Google Tag Manager loader and event tracking.
-// Every page needs only: <script src="/js/analytics.js?v=2" defer></script>
+// Every page needs only: <script src="/js/analytics.js?v=3" defer></script>
 // Setup, event list and testing: ANALYTICS_SETUP.md
 (function () {
   'use strict';
@@ -9,7 +9,9 @@
   var LIVE_HOSTS = ['ziloof.com', 'www.ziloof.com'];
   var KEY = 'ziloof-analytics-consent'; // 'granted' or 'denied'
   var PARAMS = ['marketplace', 'product_type', 'product_variant', 'bottle_size', 'pack_quantity', 'sku',
-    'product_group_id', 'cta_location', 'social_network', 'question', 'form_name'];
+    'product_group_id', 'cta_location', 'social_network', 'question', 'form_name',
+    'challenge_id', 'challenge_title', 'challenge_category', 'challenge_type', 'challenge_difficulty', 'entry_type',
+    'product_id', 'destination', 'link_url', 'share_method'];
 
   var isLive = LIVE_HOSTS.indexOf(location.hostname) !== -1;
   var debug = !isLive && /[?&]analytics_debug=1\b/.test(location.search);
@@ -30,6 +32,7 @@
     var keep = new URLSearchParams();
     new URLSearchParams(search).forEach(function (v, k) {
       if (/^utm_(source|medium|campaign|term|content|id)$/.test(k) && safeValue(v)) keep.append(k, v);
+      if (k === 'view' && v === 'challenge') keep.append(k, v); // Challenge Club puzzle-only links
     });
     var q = keep.toString();
     return q ? '?' + q : '';
@@ -58,7 +61,9 @@
   } catch (e) {}
   function cleanAddress() {
     var id = location.hash.slice(1);
-    var hash = id && document.getElementById(id) ? location.hash : ''; // keep only real page anchors
+    var challenge = document.body && document.body.hasAttribute('data-challenge-page') &&
+      /^[a-z0-9-]{1,80}$/.test(id) && !/\d{7,}/.test(id.replace(/-/g, '')); // Challenge Club IDs
+    var hash = id && (challenge || document.getElementById(id)) ? location.hash : ''; // keep only real page anchors
     var next = safePath(location.pathname) + safeQuery(location.search) + hash;
     if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next);
   }
@@ -84,7 +89,8 @@
   function track(name, params, items, listName) {
     if (consent !== 'granted') return false;
     var data = { event: name };
-    PARAMS.forEach(function (p) { data[p] = params && params[p] !== undefined ? params[p] : undefined; });
+    var page = window.ziloofAnalytics.context ? window.ziloofAnalytics.context() : {};
+    PARAMS.forEach(function (p) { data[p] = params && params[p] !== undefined ? params[p] : page[p]; });
     window.dataLayer.push({ ecommerce: null }); // never carry items into a later event
     if (items) {
       data.ecommerce = { items: items };
@@ -226,6 +232,7 @@
       load();
       pending.forEach(function (p) { p.run(); });
       viewItem();
+      document.dispatchEvent(new CustomEvent('ziloof:consent'));
       return;
     }
     if (loaded) {

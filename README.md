@@ -39,3 +39,7 @@ Your site will be live within seconds at a `*.netlify.app` URL.
 - **From Seed to Bottle** — Process infographic
 - **Everyday Uses** — Cooking · Pickling · Dressing · Skincare
 - **Contact** — Form + info + B2B enquiries
+
+## Challenge Club
+
+Unlisted campaign page at `/challenges/`. Do not link to it from the site. Guide: `docs/CHALLENGE_CLUB.md`.
