@@ -50,7 +50,7 @@ Marketplace, WhatsApp and social links are detected by their address.
 Product fields: product_type, product_variant, bottle_size, pack_quantity, sku, product_group_id.
 They are sent only where the page or a verified link identifies the product. No Amazon or Blinkit link carries any.
 CTA locations: homepage_hero, header_buy_now, header, single_press_section, educational_page, product_card, buy_now_section, why_ziloof_section, contact_form, footer, other.
-Challenge Club events and parameters (`/challenges/`): see `docs/CHALLENGE_CLUB.md`.
+Challenge Club events and parameters (`/challenges/`): see `docs/CHALLENGE_CLUB_GTM_GA4.md`.
 
 Reserved for later: product_details, sticky_buy_bar. No price is sent because the site shows none.
 

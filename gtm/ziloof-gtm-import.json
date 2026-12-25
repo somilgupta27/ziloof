@@ -212,21 +212,6 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "challenge_category"
-         },
-         {
-          "type": "TEMPLATE",
-          "key": "parameterValue",
-          "value": "{{DLV – Challenge Category}}"
-         }
-        ]
-       },
-       {
-        "type": "MAP",
-        "map": [
-         {
-          "type": "TEMPLATE",
-          "key": "parameter",
           "value": "challenge_type"
          },
          {
@@ -242,12 +227,12 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "challenge_difficulty"
+          "value": "challenge_mode"
          },
          {
           "type": "TEMPLATE",
           "key": "parameterValue",
-          "value": "{{DLV – Challenge Difficulty}}"
+          "value": "{{DLV – Challenge Mode}}"
          }
         ]
        },
@@ -257,12 +242,12 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "entry_type"
+          "value": "page_section"
          },
          {
           "type": "TEMPLATE",
           "key": "parameterValue",
-          "value": "{{DLV – Entry Type}}"
+          "value": "{{DLV – Page Section}}"
          }
         ]
        },
@@ -482,21 +467,6 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "challenge_category"
-         },
-         {
-          "type": "TEMPLATE",
-          "key": "parameterValue",
-          "value": "{{DLV – Challenge Category}}"
-         }
-        ]
-       },
-       {
-        "type": "MAP",
-        "map": [
-         {
-          "type": "TEMPLATE",
-          "key": "parameter",
           "value": "challenge_type"
          },
          {
@@ -512,12 +482,12 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "challenge_difficulty"
+          "value": "challenge_mode"
          },
          {
           "type": "TEMPLATE",
           "key": "parameterValue",
-          "value": "{{DLV – Challenge Difficulty}}"
+          "value": "{{DLV – Challenge Mode}}"
          }
         ]
        },
@@ -527,12 +497,12 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "entry_type"
+          "value": "page_section"
          },
          {
           "type": "TEMPLATE",
           "key": "parameterValue",
-          "value": "{{DLV – Entry Type}}"
+          "value": "{{DLV – Page Section}}"
          }
         ]
        },
@@ -942,21 +912,6 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "challenge_category"
-         },
-         {
-          "type": "TEMPLATE",
-          "key": "parameterValue",
-          "value": "{{DLV – Challenge Category}}"
-         }
-        ]
-       },
-       {
-        "type": "MAP",
-        "map": [
-         {
-          "type": "TEMPLATE",
-          "key": "parameter",
           "value": "challenge_type"
          },
          {
@@ -972,12 +927,12 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "challenge_difficulty"
+          "value": "challenge_mode"
          },
          {
           "type": "TEMPLATE",
           "key": "parameterValue",
-          "value": "{{DLV – Challenge Difficulty}}"
+          "value": "{{DLV – Challenge Mode}}"
          }
         ]
        },
@@ -987,12 +942,12 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "entry_type"
+          "value": "page_section"
          },
          {
           "type": "TEMPLATE",
           "key": "parameterValue",
-          "value": "{{DLV – Entry Type}}"
+          "value": "{{DLV – Page Section}}"
          }
         ]
        },
@@ -1017,27 +972,12 @@
          {
           "type": "TEMPLATE",
           "key": "parameter",
-          "value": "destination"
+          "value": "poll_response"
          },
          {
           "type": "TEMPLATE",
           "key": "parameterValue",
-          "value": "{{DLV – Destination}}"
-         }
-        ]
-       },
-       {
-        "type": "MAP",
-        "map": [
-         {
-          "type": "TEMPLATE",
-          "key": "parameter",
-          "value": "link_url"
-         },
-         {
-          "type": "TEMPLATE",
-          "key": "parameterValue",
-          "value": "{{DLV – Link URL}}"
+          "value": "{{DLV – Poll Response}}"
          }
         ]
        },
@@ -1053,6 +993,36 @@
           "type": "TEMPLATE",
           "key": "parameterValue",
           "value": "{{DLV – Share Method}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "share_target"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV – Share Target}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "destination"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV – Destination}}"
          }
         ]
        }
@@ -1306,7 +1276,7 @@
        {
         "type": "TEMPLATE",
         "key": "arg1",
-        "value": "^challenge_(hub_view|view|solution_click|solution_view|share|next_click|homepage_click|amazon_click|blinkit_click)$"
+        "value": "^challenge_(view|solution_view|image_zoom|poll_response|share_click|share|retry|explore_click|directory_view)$"
        }
       ]
      }
@@ -1692,30 +1662,6 @@
     "accountId": "0",
     "containerId": "0",
     "variableId": "53",
-    "name": "DLV – Challenge Category",
-    "type": "v",
-    "parameter": [
-     {
-      "type": "INTEGER",
-      "key": "dataLayerVersion",
-      "value": "2"
-     },
-     {
-      "type": "BOOLEAN",
-      "key": "setDefaultValue",
-      "value": "false"
-     },
-     {
-      "type": "TEMPLATE",
-      "key": "name",
-      "value": "challenge_category"
-     }
-    ]
-   },
-   {
-    "accountId": "0",
-    "containerId": "0",
-    "variableId": "54",
     "name": "DLV – Challenge Type",
     "type": "v",
     "parameter": [
@@ -1739,8 +1685,8 @@
    {
     "accountId": "0",
     "containerId": "0",
-    "variableId": "55",
-    "name": "DLV – Challenge Difficulty",
+    "variableId": "54",
+    "name": "DLV – Challenge Mode",
     "type": "v",
     "parameter": [
      {
@@ -1756,7 +1702,31 @@
      {
       "type": "TEMPLATE",
       "key": "name",
-      "value": "challenge_difficulty"
+      "value": "challenge_mode"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "55",
+    "name": "DLV – Page Section",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "page_section"
      }
     ]
    },
@@ -1764,30 +1734,6 @@
     "accountId": "0",
     "containerId": "0",
     "variableId": "56",
-    "name": "DLV – Entry Type",
-    "type": "v",
-    "parameter": [
-     {
-      "type": "INTEGER",
-      "key": "dataLayerVersion",
-      "value": "2"
-     },
-     {
-      "type": "BOOLEAN",
-      "key": "setDefaultValue",
-      "value": "false"
-     },
-     {
-      "type": "TEMPLATE",
-      "key": "name",
-      "value": "entry_type"
-     }
-    ]
-   },
-   {
-    "accountId": "0",
-    "containerId": "0",
-    "variableId": "57",
     "name": "DLV – Product Id",
     "type": "v",
     "parameter": [
@@ -1811,55 +1757,31 @@
    {
     "accountId": "0",
     "containerId": "0",
+    "variableId": "57",
+    "name": "DLV – Poll Response",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "poll_response"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
     "variableId": "58",
-    "name": "DLV – Destination",
-    "type": "v",
-    "parameter": [
-     {
-      "type": "INTEGER",
-      "key": "dataLayerVersion",
-      "value": "2"
-     },
-     {
-      "type": "BOOLEAN",
-      "key": "setDefaultValue",
-      "value": "false"
-     },
-     {
-      "type": "TEMPLATE",
-      "key": "name",
-      "value": "destination"
-     }
-    ]
-   },
-   {
-    "accountId": "0",
-    "containerId": "0",
-    "variableId": "59",
-    "name": "DLV – Link URL",
-    "type": "v",
-    "parameter": [
-     {
-      "type": "INTEGER",
-      "key": "dataLayerVersion",
-      "value": "2"
-     },
-     {
-      "type": "BOOLEAN",
-      "key": "setDefaultValue",
-      "value": "false"
-     },
-     {
-      "type": "TEMPLATE",
-      "key": "name",
-      "value": "link_url"
-     }
-    ]
-   },
-   {
-    "accountId": "0",
-    "containerId": "0",
-    "variableId": "60",
     "name": "DLV – Share Method",
     "type": "v",
     "parameter": [
@@ -1877,6 +1799,54 @@
       "type": "TEMPLATE",
       "key": "name",
       "value": "share_method"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "59",
+    "name": "DLV – Share Target",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "share_target"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "60",
+    "name": "DLV – Destination",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "destination"
      }
     ]
    }

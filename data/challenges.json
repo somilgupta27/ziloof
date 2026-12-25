@@ -1,33 +1,83 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "defaults": {
-    "productReference": "yellow-mustard-oil",
-    "cta": { "showHomepage": true, "showAmazon": true, "showBlinkit": true }
+    "featuredProduct": "yellow-mustard-oil-1l"
   },
   "categories": {
     "find-sarson-singh": {
       "categoryLabel": "Find Sarson Singh",
-      "type": "visual-puzzle",
-      "solutionLead": "So, did you find him?",
-      "solutionHeading": "Mystery solved!",
-      "solutionMessage": "Sarson Singh strikes again. 😎",
-      "solutionNote": "That little seed certainly knows how to hide!",
-      "productHeadline": "You found Sarson Singh. Now discover Ziloof."
+      "type": "hidden_object",
+      "eyebrow": "The Sarson Singh Challenge",
+      "headline": "There he is! 😎",
+      "subtitle": "Hiding in plain sight. Did you manage to spot him?",
+      "puzzleHeadline": "Can you find him?",
+      "puzzleSubtitle": "Sarson Singh is hiding among the mustard seeds. Take your best shot.",
+      "solution": {
+        "title": "Mystery solved!"
+      },
+      "poll": {
+        "enabled": true,
+        "question": "Be honest... how long did it take you?",
+        "options": [
+          {
+            "id": "under_10",
+            "label": "Under 10 seconds 😎",
+            "feedback": "Impressive! Sarson Singh needs a better hiding spot."
+          },
+          {
+            "id": "10_to_30",
+            "label": "10–30 seconds 😁",
+            "feedback": "Nicely done!"
+          },
+          {
+            "id": "over_30",
+            "label": "Over 30 seconds 😅",
+            "feedback": "He definitely made you work for it!"
+          },
+          {
+            "id": "gave_up",
+            "label": "I gave up! 😂",
+            "feedback": "Sarson Singh wins this round!"
+          }
+        ]
+      },
+      "sharing": {
+        "enabled": true,
+        "text": "I tried finding Sarson Singh hiding among hundreds of mustard seeds. Think you can find him? 😎"
+      }
     },
-    "guess-the-dish": { "categoryLabel": "Guess the Dish" },
-    "food-trivia": { "categoryLabel": "Food Trivia" },
-    "brain-teasers": { "categoryLabel": "Brain Teasers" },
-    "kitchen-challenges": { "categoryLabel": "Kitchen Challenges" },
-    "seasonal-challenges": { "categoryLabel": "Seasonal Challenges" },
-    "know-your-oil": { "categoryLabel": "Know Your Oil" },
-    "visual-puzzles": { "categoryLabel": "Visual Puzzles" }
+    "guess-the-dish": {
+      "categoryLabel": "Guess the Dish"
+    },
+    "food-trivia": {
+      "categoryLabel": "Food Trivia"
+    },
+    "brain-teasers": {
+      "categoryLabel": "Brain Teasers"
+    },
+    "kitchen-challenges": {
+      "categoryLabel": "Kitchen Challenges"
+    },
+    "seasonal-challenges": {
+      "categoryLabel": "Seasonal Challenges"
+    },
+    "know-your-oil": {
+      "categoryLabel": "Know Your Oil"
+    },
+    "visual-puzzles": {
+      "categoryLabel": "Visual Puzzles"
+    }
   },
   "products": {
-    "yellow-mustard-oil": {
+    "yellow-mustard-oil-1l": {
       "name": "Ziloof Single Cold Pressed Yellow Mustard Oil",
       "image": "/images/ziloof-single-cold-pressed-yellow-mustard-oil-1l.webp",
-      "tagline": "One Press. Nothing More.",
-      "intro": "Meet the mustard oil behind all this tevar.",
+      "headline": "A little seed. A lot of tevar.",
+      "description": [
+        "Sarson Singh may be difficult to find, but knowing how your mustard oil is made shouldn't be.",
+        "Discover Ziloof Single Cold Pressed Mustard Oil."
+      ],
+      "statement": "One Press. Nothing More.",
       "amazon": "https://amzn.in/d/08YWEwTU",
       "blinkit": "https://blinkit.com/prn/x/prid/1447557"
     }
@@ -41,11 +91,20 @@
       "category": "find-sarson-singh",
       "difficulty": "medium",
       "publishedDate": "2026-12-25",
-      "featured": false,
       "challengeImage": "/images/challenges/sarson-singh-01/challenge.webp",
       "solutionImage": "/images/challenges/sarson-singh-01/solution.webp",
+      "imageWidth": 1122,
+      "imageHeight": 1402,
       "challengeAlt": "Find Sarson Singh hidden among yellow mustard seeds",
-      "solutionAlt": "Sarson Singh's hiding place highlighted by a red circle"
+      "solutionAlt": "Sarson Singh's hiding place highlighted by a red circle",
+      "solutionFocus": {
+        "x": 0.747,
+        "y": 0.646,
+        "zoom": 4.5
+      },
+      "solution": {
+        "description": "Sarson Singh was hiding towards the lower-right corner."
+      }
     }
   ]
 }

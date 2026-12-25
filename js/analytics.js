@@ -1,5 +1,5 @@
 // Ziloof analytics: consent banner, Google Tag Manager loader and event tracking.
-// Every page needs only: <script src="/js/analytics.js?v=3" defer></script>
+// Every page needs only: <script src="/js/analytics.js?v=3 (the Challenge Club uses ?v=4)" defer></script>
 // Setup, event list and testing: ANALYTICS_SETUP.md
 (function () {
   'use strict';
@@ -10,8 +10,8 @@
   var KEY = 'ziloof-analytics-consent'; // 'granted' or 'denied'
   var PARAMS = ['marketplace', 'product_type', 'product_variant', 'bottle_size', 'pack_quantity', 'sku',
     'product_group_id', 'cta_location', 'social_network', 'question', 'form_name',
-    'challenge_id', 'challenge_title', 'challenge_category', 'challenge_type', 'challenge_difficulty', 'entry_type',
-    'product_id', 'destination', 'link_url', 'share_method'];
+    'challenge_id', 'challenge_title', 'challenge_type', 'challenge_mode', 'page_section', 'poll_response',
+    'share_method', 'share_target', 'destination', 'product_id'];
 
   var isLive = LIVE_HOSTS.indexOf(location.hostname) !== -1;
   var debug = !isLive && /[?&]analytics_debug=1\b/.test(location.search);
@@ -143,7 +143,11 @@
     if (!el) return;
 
     if (el.hasAttribute('data-consent')) { setConsent(el.getAttribute('data-consent')); return; }
-    if (el.hasAttribute('data-consent-open')) { showBanner(); return; }
+    if (el.hasAttribute('data-consent-open')) {
+      showBanner();
+      if (banner.parentNode !== document.body) { banner.scrollIntoView({ block: 'nearest' }); banner.querySelector('button').focus(); }
+      return;
+    }
 
     var params = productOf(el);
     params.cta_location = locationOf(el);
@@ -255,7 +259,7 @@
       '<a href="/privacy">Privacy</a></p><div class="consent-actions">' +
       '<button type="button" data-consent="denied">Reject</button>' +
       '<button type="button" data-consent="granted">Accept</button></div>';
-    document.body.appendChild(banner);
+    (document.querySelector('[data-consent-slot]') || document.body).appendChild(banner); // in the page flow where there is a slot
   }
 
   function addFooterControls() {

@@ -42,4 +42,4 @@ Your site will be live within seconds at a `*.netlify.app` URL.
 
 ## Challenge Club
 
-Unlisted campaign page at `/challenges/`. Do not link to it from the site. Guide: `docs/CHALLENGE_CLUB.md`.
+Unlisted campaign page at `/challenges/`. Do not link to it from the site. Guide: `docs/HOW_TO_ADD_A_CHALLENGE.md`.

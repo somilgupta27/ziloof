@@ -3,6 +3,18 @@
 
 # Internal notes and tools are not served
 [[redirects]]
+  from = "/Claude%20outputs/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/Claude outputs/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/docs/*"
   to = "/404"
   status = 404
