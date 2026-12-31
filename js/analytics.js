@@ -1,5 +1,5 @@
 // Ziloof analytics: consent banner, Google Tag Manager loader and event tracking.
-// Every page needs only: <script src="/js/analytics.js?v=3 (the Challenge Club uses ?v=4)" defer></script>
+// Every page needs only: <script src="/js/analytics.js?v=6" defer></script>
 // Setup, event list and testing: ANALYTICS_SETUP.md
 (function () {
   'use strict';
@@ -11,10 +11,15 @@
   var PARAMS = ['marketplace', 'product_type', 'product_variant', 'bottle_size', 'pack_quantity', 'sku',
     'product_group_id', 'cta_location', 'social_network', 'question', 'form_name',
     'challenge_id', 'challenge_title', 'challenge_type', 'challenge_mode', 'page_section', 'poll_response',
-    'share_method', 'share_target', 'destination', 'product_id'];
+    'share_method', 'share_target', 'destination', 'product_id',
+    'celebration_id', 'celebration_theme', 'dismiss_method', 'page_type'];
+
+  var PAGE_TYPES = { '': 'home', 'why-single-pressed-mustard-oil': 'education', privacy: 'privacy', challenges: 'challenge' };
+  var pageType = PAGE_TYPES[location.pathname.split('/')[1].replace(/\.html$/, '').replace(/^index$/, '')] || 'other';
 
   var isLive = LIVE_HOSTS.indexOf(location.hostname) !== -1;
   var debug = !isLive && /[?&]analytics_debug=1\b/.test(location.search);
+  var previewing = /[?&]celebration_preview=/.test(location.search); // celebration previews are never measured
   var loaded = false;
   var consent = null;
   try { consent = localStorage.getItem(KEY); } catch (e) {}
@@ -33,6 +38,7 @@
     new URLSearchParams(search).forEach(function (v, k) {
       if (/^utm_(source|medium|campaign|term|content|id)$/.test(k) && safeValue(v)) keep.append(k, v);
       if (k === 'view' && v === 'challenge') keep.append(k, v); // Challenge Club puzzle-only links
+      if (k === 'celebration_preview' && /^[a-z0-9_-]{1,60}$/.test(v)) keep.append(k, v);
     });
     var q = keep.toString();
     return q ? '?' + q : '';
@@ -71,7 +77,7 @@
   window.addEventListener('hashchange', cleanAddress);
 
   function load() {
-    if (loaded || !isLive || consent !== 'granted') return;
+    if (previewing || loaded || !isLive || consent !== 'granted') return;
     loaded = true;
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
     gtag('consent', 'update', { analytics_storage: 'granted' });
@@ -87,10 +93,10 @@
 
   // Events that happen without consent are dropped, never queued.
   function track(name, params, items, listName) {
-    if (consent !== 'granted') return false;
-    var data = { event: name };
+    if (previewing || consent !== 'granted') return false;
+    var data = { event: name, page_type: pageType };
     var page = window.ziloofAnalytics.context ? window.ziloofAnalytics.context() : {};
-    PARAMS.forEach(function (p) { data[p] = params && params[p] !== undefined ? params[p] : page[p]; });
+    PARAMS.forEach(function (p) { if (p !== 'page_type') data[p] = params && params[p] !== undefined ? params[p] : page[p]; });
     window.dataLayer.push({ ecommerce: null }); // never carry items into a later event
     if (items) {
       data.ecommerce = { items: items };
@@ -276,6 +282,7 @@
   window.ziloofAnalytics = { track: track };
 
   function start() {
+    if (previewing) return; // no banner, events or cookie changes during a preview
     if (consent !== 'granted') deleteGaCookies(); // anything written while the last page unloaded
     load();
     addFooterControls();

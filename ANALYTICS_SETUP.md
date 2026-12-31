@@ -44,15 +44,29 @@ Marketplace, WhatsApp and social links are detected by their address.
 | marketplace_click | Amazon, Meesho, Blinkit, Flipkart link | marketplace, product fields, cta_location |
 | whatsapp_click | WhatsApp link | product fields, cta_location |
 | faq_expand | FAQ opened | question (site text) |
-| social_click | Facebook, YouTube, Instagram | social_network |
+| social_click | Facebook, Instagram, YouTube | social_network |
 | generate_lead | Contact form accepted by Formspree | form_name |
 
 Product fields: product_type, product_variant, bottle_size, pack_quantity, sku, product_group_id.
 They are sent only where the page or a verified link identifies the product. No Amazon or Blinkit link carries any.
 CTA locations: homepage_hero, header_buy_now, header, single_press_section, educational_page, product_card, buy_now_section, why_ziloof_section, contact_form, footer, other.
 Challenge Club events and parameters (`/challenges/`): see `docs/CHALLENGE_CLUB_GTM_GA4.md`.
+Seasonal greetings (`seasonal_celebration_view`, `seasonal_celebration_dismiss`): see `assets/celebrations/README.md`.
 
 Reserved for later: product_details, sticky_buy_bar. No price is sent because the site shows none.
+
+## Homepage shopping events (added 31 Dec 2026)
+No new event names. Every event now carries `page_type` (home, education, privacy, challenge, other).
+
+| Action | Event | cta_location |
+|---|---|---|
+| Hero Buy Now | explore_products | homepage_hero |
+| "Discover why we press only once" | single_press_learn_more | homepage_hero |
+| Range section seen | view_item_list | |
+| Range card button | select_item (black also sends whatsapp_click, as it opens WhatsApp) | product_range |
+| Instagram and other social icons | social_click (`social_network`) | header, mobile_menu, contact, footer |
+
+In GA4 add `page_type` as an event-scoped custom dimension. Do not mark social_click or select_item as key events.
 
 ## Consent and privacy
 - Basic opt-in: nothing is requested from Google Analytics or Tag Manager before Accept.
@@ -80,9 +94,9 @@ GTM only on the live hostnames after consent, so the tag needs no hostname trigg
 ### 2. Import (not yet import-tested)
 1. Admin > Export container, as a backup.
 2. Admin > Import container > `gtm/ziloof-gtm-import.json` > **your current workspace** (so the existing tag stays) > **Merge** > **Rename conflicting**. Never Overwrite.
-3. The preview of changes should show 6 tags, 6 triggers and 24 variables added, nothing modified or deleted.
+3. The preview of changes should show 7 tags, 7 triggers and 28 variables added, nothing modified or deleted.
 4. Variables > `CONST – GA4 Measurement ID`: enter the same ID as the base tag.
-5. The six event tags arrive paused. Unpause them.
+5. The seven event tags arrive paused. Unpause them.
 
 | Tag (GA4 event, name `{{Event}}`) | Custom Event trigger | Events |
 |---|---|---|

@@ -1,0 +1,679 @@
+{
+  "enabled": true,
+  "defaultTimezone": "Asia/Kolkata",
+  "previewEnabled": true,
+  "intensityPresets": {
+    "subtle": {
+      "particles": {
+        "desktop": 70,
+        "tablet": 50,
+        "mobile": 35
+      },
+      "burst": 0.15,
+      "emissionMs": 2500,
+      "durationMs": 5000,
+      "greetingDurationMs": 5000,
+      "speed": [
+        90,
+        210
+      ],
+      "shimmer": false,
+      "decorations": [
+        "sparkles"
+      ]
+    },
+    "festive": {
+      "particles": {
+        "desktop": 170,
+        "tablet": 115,
+        "mobile": 75
+      },
+      "burst": 0.25,
+      "emissionMs": 3500,
+      "durationMs": 6500,
+      "greetingDurationMs": 5500,
+      "speed": [
+        110,
+        260
+      ],
+      "shimmer": true,
+      "decorations": [
+        "sparkles",
+        "flourishes"
+      ]
+    },
+    "grand": {
+      "particles": {
+        "desktop": 280,
+        "tablet": 180,
+        "mobile": 120
+      },
+      "burst": 0.35,
+      "emissionMs": 4500,
+      "durationMs": 7800,
+      "greetingDurationMs": 5500,
+      "speed": [
+        130,
+        310
+      ],
+      "shimmer": true,
+      "decorations": [
+        "seeds",
+        "sparkles",
+        "flourishes"
+      ]
+    }
+  },
+  "themes": {
+    "golden_mustard": "Golden mustard seeds and premium confetti",
+    "golden_confetti": "Gold and champagne particles",
+    "kites": "Tiny elegant colourful kites",
+    "mustard_flowers": "Yellow mustard flower petals",
+    "gulal": "Subtle coloured powder-inspired particles",
+    "tricolour_ribbons": "Saffron, white and green ribbons",
+    "floral_petals": "Soft decorative flower petals",
+    "peacock_feathers": "Delicate stylized peacock feathers",
+    "marigold_petals": "Golden and orange flower petals",
+    "golden_diyas": "Miniature glowing diyas and golden particles",
+    "snowflakes": "Soft snowflakes and champagne stars"
+  },
+  "celebrations": [
+    {
+      "id": "new_year_2027",
+      "name": "New Year 2027",
+      "enabled": true,
+      "startAt": "2027-01-01T00:00:00+05:30",
+      "endAt": "2027-01-04T00:00:00+05:30",
+      "priority": 100,
+      "theme": "golden_mustard",
+      "greeting": {
+        "title": "HAPPY NEW YEAR",
+        "headline": "2027",
+        "message": "More flavour. More joy. More tevar."
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "grand"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "new_year_2028",
+      "name": "New Year 2028",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "golden_confetti",
+      "greeting": {
+        "title": "HAPPY NEW YEAR",
+        "headline": "2028",
+        "message": "Wishing you a year full of flavour and joy.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "lohri_2027",
+      "name": "Lohri",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "mustard_flowers",
+      "greeting": {
+        "title": "HAPPY LOHRI",
+        "headline": "",
+        "message": "May your home be warm and your table full.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "makar_sankranti_2027",
+      "name": "Makar Sankranti",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "kites",
+      "greeting": {
+        "title": "HAPPY MAKAR SANKRANTI",
+        "headline": "",
+        "message": "May your happiness soar to new heights.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "pongal_2027",
+      "name": "Pongal",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "marigold_petals",
+      "greeting": {
+        "title": "HAPPY PONGAL",
+        "headline": "",
+        "message": "May your home overflow with abundance and joy.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "republic_day_2027",
+      "name": "Republic Day",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "tricolour_ribbons",
+      "greeting": {
+        "title": "HAPPY REPUBLIC DAY",
+        "headline": "",
+        "message": "Celebrating the spirit of India.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "basant_panchami_2027",
+      "name": "Basant Panchami",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "mustard_flowers",
+      "greeting": {
+        "title": "HAPPY BASANT PANCHAMI",
+        "headline": "",
+        "message": "May the colours of spring brighten your days.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "maha_shivaratri_2027",
+      "name": "Maha Shivaratri",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "floral_petals",
+      "greeting": {
+        "title": "HAPPY MAHA SHIVARATRI",
+        "headline": "",
+        "message": "Wishing you peace and blessings.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "holi_2027",
+      "name": "Holi",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "gulal",
+      "greeting": {
+        "title": "HAPPY HOLI",
+        "headline": "",
+        "message": "May your celebrations be bright and joyful.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "eid_2027",
+      "name": "Eid",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "golden_confetti",
+      "greeting": {
+        "title": "EID MUBARAK",
+        "headline": "",
+        "message": "Wishing you and your family peace and happiness.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "ugadi_2027",
+      "name": "Ugadi",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "floral_petals",
+      "greeting": {
+        "title": "HAPPY UGADI",
+        "headline": "",
+        "message": "Wishing you a new year of sweetness and hope.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "gudi_padwa_2027",
+      "name": "Gudi Padwa",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "marigold_petals",
+      "greeting": {
+        "title": "HAPPY GUDI PADWA",
+        "headline": "",
+        "message": "May the new year bring prosperity to your home.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "baisakhi_2027",
+      "name": "Baisakhi",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "mustard_flowers",
+      "greeting": {
+        "title": "HAPPY BAISAKHI",
+        "headline": "",
+        "message": "Celebrating the harvest and the hands behind it.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "independence_day_2027",
+      "name": "Independence Day",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "tricolour_ribbons",
+      "greeting": {
+        "title": "HAPPY INDEPENDENCE DAY",
+        "headline": "",
+        "message": "Proud to celebrate with you.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "raksha_bandhan_2027",
+      "name": "Raksha Bandhan",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "floral_petals",
+      "greeting": {
+        "title": "HAPPY RAKSHA BANDHAN",
+        "headline": "",
+        "message": "Celebrating the bonds that stay with us.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "janmashtami_2027",
+      "name": "Janmashtami",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "peacock_feathers",
+      "greeting": {
+        "title": "HAPPY JANMASHTAMI",
+        "headline": "",
+        "message": "Wishing you joy and devotion.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "ganesh_chaturthi_2027",
+      "name": "Ganesh Chaturthi",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "marigold_petals",
+      "greeting": {
+        "title": "HAPPY GANESH CHATURTHI",
+        "headline": "",
+        "message": "May your home be filled with joy and new beginnings.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "onam_2027",
+      "name": "Onam",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "floral_petals",
+      "greeting": {
+        "title": "HAPPY ONAM",
+        "headline": "",
+        "message": "Wishing you a bountiful and joyful Onam.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "navratri_2027",
+      "name": "Navratri",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "marigold_petals",
+      "greeting": {
+        "title": "HAPPY NAVRATRI",
+        "headline": "",
+        "message": "Nine nights of joy, colour and togetherness.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "dussehra_2027",
+      "name": "Dussehra",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "marigold_petals",
+      "greeting": {
+        "title": "HAPPY DUSSEHRA",
+        "headline": "",
+        "message": "May goodness guide every new beginning.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "diwali_2027",
+      "name": "Diwali",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "golden_diyas",
+      "greeting": {
+        "title": "HAPPY DIWALI",
+        "headline": "",
+        "message": "May your home shine with light, warmth and good food.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "bhai_dooj_2027",
+      "name": "Bhai Dooj",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "floral_petals",
+      "greeting": {
+        "title": "HAPPY BHAI DOOJ",
+        "headline": "",
+        "message": "Celebrating a bond full of care.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "chhath_puja_2027",
+      "name": "Chhath Puja",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "marigold_petals",
+      "greeting": {
+        "title": "HAPPY CHHATH PUJA",
+        "headline": "",
+        "message": "Wishing your family health and prosperity.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "guru_nanak_jayanti_2027",
+      "name": "Guru Nanak Jayanti",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "golden_confetti",
+      "greeting": {
+        "title": "HAPPY GURPURAB",
+        "headline": "",
+        "message": "Wishing you peace, kindness and togetherness.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "christmas_2027",
+      "name": "Christmas",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "snowflakes",
+      "greeting": {
+        "title": "MERRY CHRISTMAS",
+        "headline": "",
+        "message": "Warm wishes from our kitchen to yours.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    },
+    {
+      "id": "ziloof_anniversary_2027",
+      "name": "Ziloof anniversary",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "priority": 100,
+      "theme": "golden_mustard",
+      "greeting": {
+        "title": "CELEBRATING ZILOOF",
+        "headline": "",
+        "message": "Thank you for making us part of your kitchen.",
+        "signature": "— Team Ziloof"
+      },
+      "display": {
+        "pages": [
+          "/"
+        ],
+        "frequency": "once_per_campaign",
+        "intensity": "subtle"
+      },
+      "analyticsEnabled": true
+    }
+  ]
+}
