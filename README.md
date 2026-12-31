@@ -43,3 +43,15 @@ Your site will be live within seconds at a `*.netlify.app` URL.
 ## Challenge Club
 
 Unlisted campaign page at `/challenges/`. Do not link to it from the site. Guide: `docs/HOW_TO_ADD_A_CHALLENGE.md`.
+
+## Seasonal celebrations
+
+Festival greetings are scheduled in `assets/celebrations/celebration-calendar.json`. Guide: `assets/celebrations/README.md`.
+
+## Homepage content
+
+- Add a product: copy one `<article class="range-card">` in `index.html` (section `our-oils`) and set its `data-` attributes, image, size and link.
+- Amazon Brand Store: once approved, change the `href` on `.buy-card--amazon` in `index.html`.
+- Testimonials: edit `data/testimonials.json` (hidden while `enabled` is false).
+- FAQ: `<details>` blocks in `index.html` (section `faq`).
+- Social links are written into each page's HTML; there is no shared configuration.

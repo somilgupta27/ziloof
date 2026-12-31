@@ -26,6 +26,23 @@
   status = 404
   force = true
 
+[[redirects]]
+  from = "/assets/celebrations/README.md"
+  to = "/404"
+  status = 404
+  force = true
+
+# Celebration schedule changes must reach visitors straight after a deploy
+[[headers]]
+  for = "/assets/celebrations/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/celebration-preview/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 [[headers]]
   for = "/*"
   [headers.values]

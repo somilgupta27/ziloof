@@ -1,0 +1,43 @@
+/* Greeting banner and confetti layer. Nothing here takes clicks except the close button.
+   The consent banner (z-index 1000) stays on top. */
+.zc-root{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden}
+.zc-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zc-card{position:absolute;left:0;right:0;margin:0 auto;width:min(680px,calc(100% - 20px));min-height:124px;display:flex;align-items:center;justify-content:center;padding:14px 92px 16px;text-align:center;color:#FFF4DB;background:radial-gradient(ellipse 75% 120% at 50% 45%,#14503A 0%,#092C20 72%);border:1px solid #B8933F;border-radius:16px;box-shadow:0 14px 34px rgba(9,30,20,.32),inset 0 1px 0 rgba(255,233,168,.14);animation:zc-in .6s ease both;overflow:hidden}
+.zc-copy{min-width:0;overflow-wrap:break-word}
+.zc-card p{margin:0;line-height:1.3}
+.zc-title{font:600 12px/1.4 Inter,sans-serif;letter-spacing:.36em;text-indent:.36em;text-transform:uppercase;color:#FFE9A8}
+.zc-headline{font:700 5rem/.98 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.03em;color:#F2CB59}
+.zc-plain .zc-title{font:700 1.75rem/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;text-indent:0}
+.zc-message{font:600 1.2rem "Cormorant Garamond",Georgia,serif;color:#FFF4DB}
+.zc-signature{font:500 12px Inter,sans-serif;color:#E9D3A1;margin-top:4px!important}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .zc-headline,.zc-plain .zc-title{background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),linear-gradient(180deg,#FFF6D0 8%,#F2CB59 42%,#C99732 66%,#FFE9A8 94%);background-size:300% 100%,100% 100%;background-position:120% 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .zc-shimmer .zc-headline,.zc-shimmer.zc-plain .zc-title{animation:zc-shimmer 1.6s ease-in-out .15s 1 both}
+}
+.zc-art{position:absolute;top:0;bottom:0;width:78px;display:flex;align-items:center}
+.zc-art svg{width:100%;height:100%;max-height:150px}
+.zc-left{left:8px}
+.zc-right{right:8px;transform:scaleX(-1)}
+.zc-close{position:absolute;top:2px;right:2px;width:34px;height:34px;pointer-events:auto;border:0;background:none;color:#E9D3A1;font-size:20px;line-height:1;cursor:pointer;border-radius:50%}
+.zc-close:focus-visible{outline:2px solid #F2CB59;outline-offset:-4px}
+.zc-out{animation:zc-out .4s ease forwards}
+@keyframes zc-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes zc-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes zc-shimmer{from{background-position:120% 0,0 0}to{background-position:-20% 0,0 0}}
+@media (max-width:600px){
+  .zc-card{min-height:120px;padding:10px 44px 12px;border-radius:14px}
+  .zc-art{width:40px}
+  .zc-left{left:3px}.zc-right{right:3px}
+  .zc-title{font-size:10.5px}
+  .zc-headline{font-size:3.7rem}
+  .zc-plain .zc-title{font-size:1.35rem}
+  .zc-message{font-size:1rem}
+}
+@media (max-width:360px){
+  .zc-card{padding-left:30px;padding-right:30px}
+  .zc-art{width:28px}
+  .zc-title{font-size:10px;letter-spacing:.28em;text-indent:.28em}
+  .zc-headline{font-size:3.3rem}
+  .zc-message{font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){.zc-card,.zc-headline,.zc-plain .zc-title{animation:none!important}.zc-canvas{display:none}}

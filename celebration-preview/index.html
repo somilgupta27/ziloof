@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Celebration preview | Ziloof</title>
+<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#FFF4D7;color:#15120D}
+main{max-width:1180px;margin:auto;padding:20px;display:grid;gap:20px;grid-template-columns:340px minmax(0,1fr)}
+h1{grid-column:1/-1;margin:0;color:#0E3B2B;font-size:1.5rem}
+h2{font-size:1rem;margin:18px 0 6px;color:#0E3B2B}
+label{display:block;margin-top:8px;font-weight:600;font-size:13px}
+input,select{width:100%;padding:9px;border:1px solid #C9B98F;border-radius:8px;font:inherit;background:#fffaf0}
+button{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #0E3B2B;background:#fffaf0;color:#0E3B2B;font:600 14px system-ui,sans-serif;cursor:pointer}
+button.main,button[aria-pressed="true"]{background:#0E3B2B;color:#fffaf0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#ddd;font-weight:700;font-size:12px}
+.active{background:#bfe3c6}.scheduled{background:#f6e0a0}.expired,.invalid{background:#f3c2b8}
+ul{margin:4px 0;padding-left:18px;font-size:13px}
+#themes{list-style:none;padding:0}
+#themes li{margin-top:6px}
+#themes button{width:100%;text-align:left;border-radius:10px}
+#stage{overflow:hidden;border:1px solid #C9B98F;border-radius:12px;background:#fff;margin:12px auto 0}
+iframe{border:0;transform-origin:0 0;display:block}
+#grid{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#grid.wide{grid-template-columns:minmax(0,1fr)}
+#grid h3{font-size:.95rem;margin:0 0 4px;text-transform:capitalize}
+#grid p{font-size:12px;margin:0 0 6px}
+#grid .box{overflow:hidden;border:1px solid #C9B98F;border-radius:10px;background:#fff}
+textarea{width:100%;font:12px ui-monospace,monospace}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Celebration preview</h1>
+  <div>
+    <label for="campaign">Campaign</label>
+    <select id="campaign"></select>
+    <p><span id="status" class="badge"></span><br>Starts: <span id="start"></span><br>Ends: <span id="end"></span></p>
+    <p id="note"></p>
+
+    <h2>Draft greeting (not saved)</h2>
+    <label for="f-title">Title</label><input id="f-title">
+    <label for="f-headline">Headline</label><input id="f-headline">
+    <label for="f-message">Message</label><input id="f-message">
+    <label for="f-signature">Signature</label><input id="f-signature">
+    <label for="f-theme">Animation theme</label><select id="f-theme"></select>
+    <label for="f-intensity">Intensity</label>
+    <select id="f-intensity"></select>
+    <label><input type="checkbox" id="hold" style="width:auto"> Keep the banner on screen</label>
+    <div class="row"><button type="button" id="reset">Reset to saved</button><button type="button" id="export">Show JSON</button></div>
+    <label for="json" hidden id="json-label">Draft campaign JSON</label>
+    <textarea id="json" rows="16" readonly hidden></textarea>
+
+    <h2>Themes</h2>
+    <ul id="themes"></ul>
+    <h2>Calendar warnings</h2>
+    <ul id="warnings"></ul>
+  </div>
+  <div>
+    <div class="row">
+      <button type="button" id="preview" class="main">Preview</button>
+      <button type="button" id="replay">Replay</button>
+      <button type="button" id="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" id="mobile" aria-pressed="false">Mobile</button>
+      <button type="button" id="compare" aria-pressed="false">Compare intensities</button>
+      <select id="page" aria-label="Page to preview on" style="width:auto"></select>
+      <a id="open" target="_blank" rel="noopener">Open saved version in a new tab</a>
+    </div>
+    <div id="stage"><iframe id="frame" title="Website preview"></iframe></div>
+    <p id="numbers"></p>
+    <div id="grid" hidden></div>
+  </div>
+</main>
+<script src="../assets/celebrations/celebration-engine.js" data-manual></script>
+<script>
+(function () {
+  'use strict';
+  var engine = window.ziloofCelebration;
+  var $ = function (id) { return document.getElementById(id); };
+  var comparing = false;
+  var config, report, saved, last, device = { w: 1280, h: 760 };
+  var FIELDS = ['title', 'headline', 'message', 'signature'];
+  var PAGES = ['/', '/why-single-pressed-mustard-oil', '/privacy'];
+
+  function ist(ts) {
+    return ts === null ? 'not set' : new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }).format(ts) + ' IST';
+  }
+  function list(el, items) {
+    el.textContent = '';
+    (items.length ? items : ['None']).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; el.appendChild(li); });
+  }
+  function option(select, value, label) {
+    var o = document.createElement('option'); o.value = value; o.textContent = label || value; select.appendChild(o);
+  }
+  function draft() {
+    var c = JSON.parse(JSON.stringify(saved.raw));
+    c.greeting = c.greeting || {};
+    c.display = c.display || {};
+    FIELDS.forEach(function (f) { c.greeting[f] = $('f-' + f).value; });
+    c.theme = $('f-theme').value;
+    c.display.intensity = $('f-intensity').value;
+    if (c.theme !== saved.raw.theme) delete c.palette;
+    return c;
+  }
+  function select() {
+    saved = report.campaigns[$('campaign').value];
+    var s = engine.status(saved, Date.now());
+    $('status').textContent = s.charAt(0).toUpperCase() + s.slice(1);
+    $('status').className = 'badge ' + s;
+    $('start').textContent = ist(saved.start);
+    $('end').textContent = ist(saved.end);
+    var g = saved.raw.greeting || {};
+    FIELDS.forEach(function (f) { $('f-' + f).value = g[f] || ''; });
+    $('f-theme').value = saved.raw.theme;
+    $('f-intensity').value = (saved.raw.display || {}).intensity || 'subtle';
+    $('open').href = $('page').value + '?celebration_preview=' + encodeURIComponent(saved.id);
+    $('open').hidden = config.previewEnabled !== true;
+    $('json').hidden = $('json-label').hidden = true;
+  }
+  function fit() {
+    var scale = Math.min(1, $('stage').parentNode.clientWidth / (device.w + 2));
+    var f = $('frame');
+    f.style.width = device.w + 'px';
+    f.style.height = device.h + 'px';
+    f.style.transform = 'scale(' + scale + ')';
+    $('stage').style.width = (device.w * scale + 2) + 'px';
+    $('stage').style.height = (device.h * scale + 2) + 'px';
+  }
+  function send(frame, campaign) {
+    var inner = frame.contentWindow && frame.contentWindow.ziloofCelebration;
+    if (!inner) return;
+    var c = JSON.parse(JSON.stringify(campaign));
+    c.display = c.display || {};
+    if ($('hold').checked) c.display.greetingDurationMs = 30000;
+    inner.show(c, { preview: true, config: config });
+  }
+  function describe(campaign) {
+    var x = engine.settings(config, campaign);
+    var n = x.particles[device.w < 600 ? 'mobile' : 'desktop'];
+    return n + ' particles for golden_mustard on this device size (other themes use fewer), ' + x.durationMs / 1000 + ' s animation, ' +
+      x.greetingDurationMs / 1000 + ' s banner';
+  }
+  function play(campaign) {
+    last = campaign;
+    $('numbers').textContent = comparing ? '' : describe(campaign);
+    if (!comparing) return send($('frame'), campaign);
+    Array.prototype.forEach.call($('grid').querySelectorAll('iframe'), function (frame) {
+      var c = JSON.parse(JSON.stringify(campaign));
+      c.display = c.display || {};
+      c.display.intensity = frame.dataset.intensity;
+      frame.parentNode.previousSibling.textContent = describe(c);
+      send(frame, c);
+    });
+  }
+  function buildGrid() {
+    var grid = $('grid');
+    grid.textContent = '';
+    grid.className = device.w < 600 ? '' : 'wide';
+    ['subtle', 'festive', 'grand'].forEach(function (name) {
+      var cell = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p'),
+        box = document.createElement('div'), f = document.createElement('iframe');
+      h.textContent = name;
+      box.className = 'box';
+      f.title = name + ' preview';
+      f.dataset.intensity = name;
+      box.appendChild(f); cell.appendChild(h); cell.appendChild(p); cell.appendChild(box); grid.appendChild(cell);
+      var scale = Math.min(1, (box.clientWidth || device.w) / device.w);
+      f.style.width = device.w + 'px';
+      f.style.height = device.h + 'px';
+      f.style.transform = 'scale(' + scale + ')';
+      box.style.height = device.h * scale + 'px';
+      f.onload = function () {
+        var c = JSON.parse(JSON.stringify(last || draft()));
+        c.display.intensity = name;
+        p.textContent = describe(c);
+        send(f, c);
+      };
+      f.src = $('page').value + '?celebration_preview=manual';
+    });
+  }
+  function setComparing(on) {
+    comparing = on;
+    last = draft();
+    $('compare').setAttribute('aria-pressed', String(on));
+    $('grid').hidden = !on;
+    $('stage').hidden = on;
+    $('numbers').textContent = '';
+    $('grid').textContent = '';
+    if (on) buildGrid();
+    else { fit(); play(last); }
+  }
+  function loadPage() {
+    $('frame').onload = function () { if (last && !comparing) play(last); };
+    $('frame').src = $('page').value + '?celebration_preview=manual';
+    if (saved) $('open').href = $('page').value + '?celebration_preview=' + encodeURIComponent(saved.id);
+    if (comparing) buildGrid();
+  }
+  function setDevice(name) {
+    device = name === 'mobile' ? { w: 390, h: 760 } : { w: 1280, h: 760 };
+    ['desktop', 'mobile'].forEach(function (n) { $(n).setAttribute('aria-pressed', String(n === name)); });
+    fit();
+    if (comparing) buildGrid();
+  }
+
+  if (location.protocol === 'file:') {
+    $('note').textContent = 'Opened from disk, so the calendar cannot load. In the ziloof folder run: python3 -m http.server 8000 --bind 127.0.0.1, then open http://localhost:8000/celebration-preview/';
+    return;
+  }
+  fetch('/assets/celebrations/celebration-calendar.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (data) {
+    config = data;
+    report = engine.validate(config);
+    report.campaigns.forEach(function (item, i) {
+      option($('campaign'), i, (item.raw.name || item.id) + ' (' + engine.status(item, Date.now()) + ')');
+    });
+    Object.keys(config.themes || {}).forEach(function (id) {
+      option($('f-theme'), id);
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = id + ': ' + config.themes[id];
+      b.addEventListener('click', function () { $('f-theme').value = id; play(draft()); });
+      li.appendChild(b); $('themes').appendChild(li);
+    });
+    engine.presets(config).forEach(function (n) { option($('f-intensity'), n); });
+    PAGES.forEach(function (p) { option($('page'), p); });
+    list($('warnings'), report.errors.concat(report.warnings));
+    $('note').textContent = config.enabled === true ? '' : 'All celebrations are currently switched off for visitors.';
+    var live = engine.resolve(config, Date.now(), '/');
+    $('campaign').value = Math.max(0, report.campaigns.findIndex(function (x) { return live && x.id === live.id; }));
+    select();
+    $('campaign').addEventListener('change', select);
+    $('reset').addEventListener('click', select);
+    $('preview').addEventListener('click', function () { play(draft()); });
+    $('replay').addEventListener('click', function () { if (last) play(last); });
+    $('desktop').addEventListener('click', function () { setDevice('desktop'); });
+    $('mobile').addEventListener('click', function () { setDevice('mobile'); });
+    $('page').addEventListener('change', loadPage);
+    $('compare').addEventListener('click', function () { setComparing(!comparing); });
+    $('export').addEventListener('click', function () {
+      $('json').value = JSON.stringify(draft(), null, 2);
+      $('json').hidden = $('json-label').hidden = false;
+    });
+    window.addEventListener('resize', fit);
+    fit();
+    loadPage();
+  }).catch(function () {
+    $('note').textContent = 'celebration-calendar.json could not be loaded or is not valid JSON. Run python3 tools/check_celebrations.py.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -2084,3 +2084,73 @@ nav.sp-breadcrumb{height:auto;display:block;font-size:.82rem}
 .footer-nav{flex-wrap:wrap;justify-content:center}
 .legal h2{font-size:28px;line-height:1.2;margin:28px 0 8px}
 .legal p{margin-bottom:12px}
+
+
+/* ── Homepage shopping improvements ── */
+.hero-eyebrow{margin:0 0 10px;font-size:.8rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--brand-green)}
+.hero-press{margin:18px 0 0;font:italic 700 clamp(1.5rem,2.4vw,2.1rem)/1.15 "Cormorant Garamond",serif;color:var(--brand-green)}
+.hero .hero-sub{margin-top:6px}
+.hero .hero-actions{flex-direction:column;align-items:flex-start;gap:6px;margin-top:20px}
+.hero .hero-buy{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 34px;font-size:1.08rem;font-weight:700;background:#092C20;color:#FFF4DB;border:1.5px solid #D4AD52;box-shadow:0 8px 20px rgba(9,44,32,.32)}
+.hero .hero-buy:hover{background:#164B35;box-shadow:0 10px 24px rgba(9,44,32,.38)}
+.hero .hero-buy:focus-visible{outline:3px solid #092C20;outline-offset:3px}
+.hero-buy svg{width:20px;height:20px;flex-shrink:0}
+.hero-learn{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.95rem;color:var(--brand-green);text-decoration:underline;text-underline-offset:4px;text-shadow:0 0 8px var(--cream),0 0 8px var(--cream)}
+.hero .hero-left{padding-top:clamp(24px,5svh,64px)}
+@media(max-width:640px){
+  .hero .hero-left{padding-top:16px}
+  .hero-eyebrow{font-size:.7rem;margin-bottom:6px}
+  .hero-press{margin-top:10px;font-size:1.4rem}
+  .hero .hero-sub{margin-top:2px;font-size:.98rem}
+  .hero .hero-actions{margin-top:12px;gap:2px}
+  .hero .hero-buy{min-height:50px;padding:0 28px;font-size:1rem}
+  .hero-learn{font-size:.88rem}
+}
+
+/* desktop navigation: shown only where it fits beside the icons and Buy Now */
+nav ul.nav-primary{display:none}
+@media(min-width:1100px){
+  nav ul.nav-primary{display:flex;gap:28px;margin:0 0 0 auto;white-space:nowrap}
+  nav ul.nav-primary + .nav-actions{margin-left:28px}
+}
+.nav-social a[href*="instagram"],.nav-social-mobile a[href*="instagram"]{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.nav-social-mobile{flex-wrap:wrap}
+@media(max-width:1024px){
+  #nav-links.mobile-open{max-height:100svh;overflow-y:auto}
+  #nav-links.mobile-open li.nav-social-mobile a.social-icon-link{width:44px;height:44px}
+}
+@media(min-width:1025px){#nav-links.mobile-open{max-height:100vh;overflow-y:auto}}
+
+/* product range */
+.range{padding:40px 0 44px;background:var(--cream);scroll-margin-top:82px}
+.range h2{text-align:center;font-size:clamp(2rem,3.4vw,2.8rem);color:var(--brand-green);margin-bottom:6px}
+.range-sub{text-align:center;color:var(--earth);margin-bottom:24px}
+.range-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;max-width:900px;margin:0 auto}
+.range-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:16px;align-items:center;padding:16px;background:var(--white);border:1px solid rgba(201,133,18,.45);border-radius:18px}
+.range-card img{display:block;width:100%;height:auto;border-radius:12px}
+.range-copy h3{font-family:"Cormorant Garamond",serif;font-size:1.6rem;line-height:1.15;color:var(--brand-green)}
+.range-kind{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-mustard);margin-top:8px}
+.range-size{font-weight:600;color:var(--earth);margin-top:6px}
+.range-note{font-size:.84rem;color:#6c572c;line-height:1.4}
+.range-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;padding:8px 20px;border-radius:999px;background:var(--brand-green);color:var(--white);font-weight:700;font-size:.92rem;line-height:1.25;text-align:center}
+.range-cta:hover{background:var(--brand-green-soft)}
+.range-cta:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+
+.buy-now{scroll-margin-top:82px}
+.buy-note{margin-top:16px;text-align:center;font-size:.85rem;color:rgba(255,244,215,.88)}
+#faq,#testimonials{padding:64px 0;scroll-margin-top:70px}
+#faq h2,#testimonials h2{text-align:center;font-size:clamp(2rem,3.4vw,2.8rem);color:var(--brand-green)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:20px}
+.testimonial-grid figure{padding:22px;background:var(--white);border:1px solid rgba(201,133,18,.35);border-radius:16px}
+.testimonial-grid figcaption{margin-top:12px;font-weight:700;font-size:.9rem;color:var(--earth)}
+.testimonials[hidden]{display:none}
+@media(max-width:640px){
+  .range{padding:30px 0 32px;scroll-margin-top:64px}
+  .buy-now{scroll-margin-top:64px}
+  #faq,#testimonials{padding:44px 0}
+}
+.footer-social-link{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px}
+.footer-social{gap:8px}
+#nav-links.mobile-open li.nav-social-mobile a.social-icon-link{color:#fff}
+.sp-statement{text-wrap:balance}
+#buy-now + #single-press-difference{border-top:1px solid rgba(212,173,82,.45)}

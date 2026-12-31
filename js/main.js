@@ -137,3 +137,26 @@ window.addEventListener('scroll', function() {
   var y = document.getElementById('copyright-year');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+// Testimonials: shown only when data/testimonials.json is enabled and has approved entries
+(function() {
+  var section = document.getElementById('testimonials');
+  if (!section) return;
+  fetch('/data/testimonials.json')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      var items = data.enabled === true && data.items.filter(function(t) { return t.approved === true && t.quote && t.name; });
+      if (!items || !items.length) return;
+      var grid = section.querySelector('.testimonial-grid');
+      items.forEach(function(t) {
+        var card = document.createElement('figure'), quote = document.createElement('blockquote'), who = document.createElement('figcaption');
+        quote.textContent = t.quote;
+        who.textContent = t.location ? t.name + ', ' + t.location : t.name;
+        card.appendChild(quote);
+        card.appendChild(who);
+        grid.appendChild(card);
+      });
+      section.hidden = false;
+    })
+    .catch(function() {});
+})();
