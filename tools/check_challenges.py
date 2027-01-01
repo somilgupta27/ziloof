@@ -9,7 +9,7 @@ errors, seen = [], set()
 
 def merge(a, b):
     out = {**a, **b}
-    for k in ("solution", "poll", "sharing"):
+    for k in ("solution", "poll", "sharing", "messages", "analytics"):
         if k in a or k in b:
             out[k] = {**a.get(k, {}), **b.get(k, {})}
     return out
@@ -37,9 +37,26 @@ for raw in data["challenges"]:
         datetime.date.fromisoformat(c.get("publishedDate", ""))
     except ValueError:
         bad("publishedDate must be YYYY-MM-DD")
-    if not (c.get("challengeImage") or c.get("question")):
+    quiz = c.get("format") == "choice"
+    if quiz:
+        opts = c.get("options", [])
+        ids = [o.get("id") for o in opts]
+        if len(ids) < 2 or len(set(ids)) != len(ids) or c.get("answer") not in ids:
+            bad("needs two or more options with different ids, and answer must be one of them")
+        if any(not (o.get("name") and o.get("value")) for o in opts):
+            bad("every option needs name and value")
+        if not c.get("solution", {}).get("description"):
+            bad("needs solution.description")
+        if c.get("shopProduct") and c["shopProduct"] not in data.get("products", {}):
+            bad("unknown shopProduct")
+        if c.get("status") == "published":
+            video = c.get("video") or {}
+            for src in [o.get("image") for o in opts] + [video.get("src"), video.get("poster"), c.get("audio")]:
+                if src and not (ROOT / src.lstrip("/")).is_file():
+                    bad(f"file not found: {src}")
+    if not quiz and not (c.get("challengeImage") or c.get("question")):
         bad("needs challengeImage or question")
-    if not (c.get("solutionImage") or c.get("solution", {}).get("description")):
+    if not quiz and not (c.get("solutionImage") or c.get("solution", {}).get("description")):
         bad("needs solutionImage or solution.description")
     if c.get("featuredProduct") and c["featuredProduct"] not in data.get("products", {}):
         bad("unknown featuredProduct")
