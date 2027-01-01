@@ -44,6 +44,9 @@
       "sharing": {
         "enabled": true,
         "text": "I tried finding Sarson Singh hiding among hundreds of mustard seeds. Think you can find him? 😎"
+      },
+      "analytics": {
+        "placement": "challenge_club"
       }
     },
     "guess-the-dish": {
@@ -66,6 +69,25 @@
     },
     "visual-puzzles": {
       "categoryLabel": "Visual Puzzles"
+    },
+    "odd-ingredient": {
+      "categoryLabel": "Spot the Odd Ingredient",
+      "type": "odd_ingredient",
+      "format": "choice",
+      "productCard": false,
+      "analytics": {
+        "placement": "challenge_club",
+        "shareMethodNative": "native_share"
+      },
+      "messages": {
+        "correct": "You cracked it!",
+        "correctHi": "वाह! सही जवाब!",
+        "other": "Here's the hidden connection!",
+        "interpretations": "Saw a different connection? Odd-one-out puzzles can have more than one. This is the one we had in mind.",
+        "interpretationsHi": "कोई और वजह सूझी? ऐसी पहेलियों के एक से ज़्यादा जवाब हो सकते हैं। हमारा सोचा हुआ जवाब यह है।",
+        "after": "Did you guess it right?",
+        "afterHi": "आपका जवाब सही था?"
+      }
     }
   },
   "products": {
@@ -104,6 +126,74 @@
       },
       "solution": {
         "description": "Sarson Singh was hiding towards the lower-right corner."
+      }
+    },
+    {
+      "id": "odd-ingredient-01",
+      "challengeNumber": "02",
+      "status": "published",
+      "title": "Spot the Odd Ingredient",
+      "titleHi": "इन चार में से कौन है अलग?",
+      "subtitle": "Finding it is easy. Explaining why isn't!",
+      "subtitleHi": "जवाब देना आसान है, पर वजह बताना असली चुनौती है!",
+      "description": "Four familiar ingredients. One doesn't belong.",
+      "category": "odd-ingredient",
+      "difficulty": "easy",
+      "publishedDate": "2027-01-01",
+      "thumbnail": "/assets/challenges/odd-ingredient-01/all-four.webp",
+      "challengeAlt": "Four walnut bowls, each holding a different whole spice",
+      "options": [
+        {
+          "id": "A",
+          "value": "cumin",
+          "name": "Cumin",
+          "nameHi": "जीरा",
+          "image": "/assets/challenges/odd-ingredient-01/cumin.webp",
+          "alt": "Whole cumin in a walnut bowl"
+        },
+        {
+          "id": "B",
+          "value": "coriander",
+          "name": "Coriander",
+          "nameHi": "धनिया",
+          "image": "/assets/challenges/odd-ingredient-01/coriander.webp",
+          "alt": "Whole coriander in a walnut bowl"
+        },
+        {
+          "id": "C",
+          "value": "cloves",
+          "name": "Cloves",
+          "nameHi": "लौंग",
+          "image": "/assets/challenges/odd-ingredient-01/cloves.webp",
+          "alt": "Whole cloves in a walnut bowl"
+        },
+        {
+          "id": "D",
+          "value": "mustard",
+          "name": "Mustard",
+          "nameHi": "सरसों",
+          "image": "/assets/challenges/odd-ingredient-01/mustard.webp",
+          "alt": "Yellow mustard seeds in a walnut bowl"
+        }
+      ],
+      "answer": "C",
+      "solution": {
+        "title": "The secret wasn't in the kitchen. It was in the plant!",
+        "titleHi": "राज़ रसोई में नहीं, पौधे में छिपा था!",
+        "description": "Cloves are dried, unopened flower buds. Cumin and coriander are dried fruits containing seeds, while mustard is a true seed. Cloves are the only flower buds among these four ingredients.",
+        "descriptionHi": "लौंग एक सूखी, बिना खिली फूल की कली है। जीरा और धनिया सूखे फल हैं, जिनमें बीज होते हैं, जबकि सरसों एक बीज है। इन चारों में केवल लौंग ही फूल की कली है।"
+      },
+      "sharing": {
+        "enabled": true,
+        "text": "Four familiar ingredients. One doesn't belong. Can you tell which one and why?\n\nTry the Ziloof Challenge Club!",
+        "source": "challenge_club",
+        "campaign": "challenge_02",
+        "content": "share"
+      },
+      "shopProduct": "yellow-mustard-oil-1l",
+      "video": {
+        "src": "/assets/challenges/odd-ingredient-01/challenge.mp4",
+        "poster": "/assets/challenges/odd-ingredient-01/video-poster.webp"
       }
     }
   ]

@@ -10,7 +10,7 @@
 
   // ---- Data ----
   var REQUIRED = ['id', 'title', 'category', 'publishedDate', 'status'];
-  var NESTED = ['solution', 'poll', 'sharing'];
+  var NESTED = ['solution', 'poll', 'sharing', 'messages', 'analytics'];
 
   function merge(a, b) {
     var out = Object.assign({}, a, b);
@@ -23,8 +23,10 @@
     list = (json.challenges || []).map(function (raw) {
       return merge(merge(json.defaults, (json.categories || {})[raw.category]), raw);
     }).filter(function (c) {
-      var bad = REQUIRED.some(function (k) { return !c[k]; }) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id || '') || seen[c.id] ||
-        !(c.challengeImage || c.question) || !(c.solutionImage || (c.solution && c.solution.description));
+      var playable = c.format === 'choice'
+        ? (c.options || []).length > 1 && c.options.some(function (o) { return o.id === c.answer; }) && c.solution && c.solution.description
+        : (c.challengeImage || c.question) && (c.solutionImage || (c.solution && c.solution.description));
+      var bad = REQUIRED.some(function (k) { return !c[k]; }) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id || '') || seen[c.id] || !playable;
       if (bad) { console.warn('[challenges] skipped entry', c.id); return false; }
       seen[c.id] = true;
       return c.status === 'published';
@@ -75,9 +77,15 @@
     return '/challenges/' + (s ? '?' + s : '') + (id ? '#' + id : '');
   }
   // Shared links always open the puzzle, tagged as a visitor share. Nothing about the visitor is included.
-  function shareUrl(id) {
-    return location.origin + '/challenges/?view=challenge&utm_source=challenge_share&utm_medium=referral&utm_campaign=' +
-      id.replace(/-/g, '_') + '#' + id;
+  function shareUrl(c) {
+    var s = c.sharing || {};
+    var q = new URLSearchParams();
+    if (c.format !== 'choice') q.set('view', 'challenge'); // choice puzzles never open on the answer
+    q.set('utm_source', s.source || 'challenge_share');
+    q.set('utm_medium', 'referral');
+    q.set('utm_campaign', s.campaign || c.id.replace(/-/g, '_'));
+    if (s.content) q.set('utm_content', s.content);
+    return location.origin + '/challenges/?' + q + '#' + c.id;
   }
   function go(id, mode) {
     history.pushState(null, '', urlFor(id, mode));
@@ -86,7 +94,8 @@
 
   // ---- Analytics (consent is handled by analytics.js). Nothing here draws anything. ----
   function params(c) {
-    return c ? { challenge_id: c.id, challenge_title: c.title, challenge_type: c.type, challenge_mode: shown.mode } : {};
+    return c ? { challenge_id: c.id, challenge_title: c.title, challenge_type: c.type, challenge_mode: shown.mode,
+      challenge_number: c.challengeNumber, placement: (c.analytics || {}).placement } : {};
   }
   function track(name, section, c, extra) {
     var a = window.ziloofAnalytics;
@@ -98,7 +107,8 @@
     var c = byId[shown.id];
     if (shown.hub && !shown.sentHub) shown.sentHub = track('challenge_directory_view', 'directory');
     if (!c) return;
-    if (!shown.sentView) shown.sentView = track('challenge_view', shown.mode, c);
+    if (!shown.sentView) shown.sentView = track('challenge_view', c.format === 'choice' ? 'puzzle' : shown.mode, c);
+    if (shown.reveal && !shown.sentSolution) shown.sentSolution = track('challenge_solution_view', 'solution', c, shown.reveal);
     if (shown.solutionVisible && !shown.sentSolution) shown.sentSolution = track('challenge_solution_view', 'solution', c);
   }
   document.addEventListener('ziloof:consent', flush);
@@ -106,7 +116,7 @@
   function connect() {
     if (window.ziloofAnalytics) window.ziloofAnalytics.context = function () {
       var c = byId[shown.id];
-      return c ? Object.assign(params(c), { page_section: 'product', product_id: c.featuredProduct }) : {};
+      return c ? Object.assign(params(c), { page_section: 'product', product_id: c.shopProduct || c.featuredProduct }) : {};
     };
   }
   function watchSolution(el, key) {
@@ -222,14 +232,14 @@
       h('h2', { id: 'cc-poll' }, p.question), h('div', { 'class': 'cc-options' }, buttons), feedback);
   }
 
-  function shareBlock(c) {
+  function shareBlock(c, text, cls) {
     var s = c.sharing || {};
     if (s.enabled === false) return null;
     var note = h('p', { 'class': 'cc-note', role: 'status' });
     var section = function () { return shown.mode === 'puzzle' ? 'puzzle' : 'solution'; };
     var done = function (method) { track('challenge_share', section(), c, { share_method: method, share_target: 'original_challenge' }); };
-    var btn = action('Challenge your friends', function () {
-      var url = shareUrl(c.id);
+    var btn = action(text || 'Challenge your friends', function () {
+      var url = shareUrl(c);
       track('challenge_share_click', section(), c, { share_target: 'original_challenge' });
       var manual = function () {
         note.textContent = 'Copy this link: ';
@@ -245,9 +255,9 @@
       };
       if (!navigator.share) return copy();
       navigator.share({ title: c.title, text: s.text || 'Can you solve this? ' + c.title, url: url }).then(
-        function () { done('native'); },
+        function () { done((c.analytics || {}).shareMethodNative || 'native'); },
         function (err) { if (!err || err.name !== 'AbortError') copy(); });
-    }, shown.mode === 'puzzle' ? 'cc-btn2 cc-full' : 'cc-btn cc-full');
+    }, cls || (shown.mode === 'puzzle' ? 'cc-btn2 cc-full' : 'cc-btn cc-full'));
     return h('div', { 'class': 'cc-share' }, btn, note);
   }
 
@@ -271,7 +281,7 @@
   // Directory and related cards show the puzzle only, never the solution
   function card(c) {
     var choose = function (mode) {
-      return function (e) { if (modified(e)) return; e.preventDefault(); go(c.id, mode); };
+      return function (e) { nextClick(c); if (modified(e)) return; e.preventDefault(); go(c.id, mode); };
     };
     var view = h('a', { 'class': 'cc-btn', href: urlFor(c.id, 'puzzle') }, 'View Challenge');
     var reveal = h('a', { 'class': 'cc-btn2', href: urlFor(c.id, 'solution') }, 'Reveal Solution');
@@ -283,8 +293,9 @@
       h('div', { 'class': 'cc-card-body' },
         h('p', { 'class': 'cc-eyebrow' }, label(c) + (c.difficulty ? ' · ' + cap(c.difficulty) : '')),
         h('h3', {}, c.title),
+        c.titleHi && h('p', { lang: 'hi', 'class': 'cc-hi' }, c.titleHi),
         c.description && h('p', {}, c.description),
-        h('div', { 'class': 'cc-row' }, view, reveal)));
+        h('div', { 'class': 'cc-row' }, view, c.format !== 'choice' && reveal)));
   }
 
   function directory(level) {
@@ -365,18 +376,157 @@
       solved && productCard(c), related(c)];
   }
 
+  // Opening another challenge from this one
+  function nextClick(next) {
+    var from = byId[shown.id];
+    if (from && from !== next) track('challenge_next_click', shown.mode, from, { next_challenge_id: next.id, destination: 'challenge' });
+  }
+
+  // ---- Choice puzzles: odd one out, guess the spice, three ingredients one dish, guess the sound ----
+  function bilingual(tag, en, hi, cls) {
+    return [en && h(tag, { 'class': cls }, en), hi && h(tag, { 'class': (cls ? cls + ' ' : '') + 'cc-hi', lang: 'hi' }, hi)];
+  }
+  function still() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  function videoBlock(c) {
+    var v = c.video;
+    if (!v || !v.src) return null;
+    var video = h('video', { controls: true, playsinline: true, preload: 'none', poster: v.poster });
+    var started = false, completed = false, key = shown.key;
+    video.addEventListener('play', function () {
+      if (!started && shown.key === key) started = track('challenge_video_start', 'video', c);
+    });
+    video.addEventListener('ended', function () {
+      if (!completed && shown.key === key) completed = track('challenge_video_complete', 'video', c);
+    });
+    return h('details', { 'class': 'cc-video' }, h('summary', {}, v.label || 'Watch the challenge video'),
+      (video.src = v.src, video));
+  }
+
+  function choice(c) {
+    var startedAt = Date.now(), key = shown.key, picked = null, revealed = false;
+    var m = c.messages || {}, s = c.solution || {};
+    var answer = c.options.filter(function (o) { return o.id === c.answer; })[0];
+    var chosen = function () {
+      return { selected_option: picked ? picked.id : 'none', selected_ingredient: picked ? picked.value : 'none',
+        is_correct: picked ? String(picked.id === c.answer) : 'not_selected' };
+    };
+    var cards = c.options.map(function (o) {
+      var img = o.image && h('img', { alt: o.alt || o.name, width: '480', height: '480', decoding: 'async' });
+      if (img) {
+        img.addEventListener('error', function () { img.replaceWith(h('span', { 'class': 'cc-noimg' }, 'Picture unavailable')); });
+        img.src = o.image;
+      }
+      var b = h('button', { type: 'button', 'class': 'cc-choice', 'aria-pressed': 'false', 'data-option': o.id },
+        img,
+        h('span', { 'class': 'cc-letter' }, o.id),
+        o.nameHi && h('span', { 'class': 'cc-name cc-hi', lang: 'hi' }, o.nameHi),
+        h('span', { 'class': 'cc-name' }, o.name),
+        h('span', { 'class': 'cc-badge' }));
+      b.addEventListener('click', function () {
+        if (revealed || picked === o) return;
+        picked = o;
+        cards.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        revealButton.disabled = false;
+        skip.hidden = true;
+        status.textContent = 'You picked ' + o.id + ': ' + o.name + '. Change it if you like, then reveal.';
+        track('challenge_answer_select', 'puzzle', c, chosen());
+      });
+      return b;
+    });
+    var status = h('p', { 'class': 'cc-note', role: 'status' });
+    var revealButton = action('', function () { reveal('answer_selected'); }, 'cc-btn cc-full cc-reveal');
+    revealButton.disabled = true;
+    revealButton.appendChild(h('span', {}, 'Reveal the answer · '));
+    revealButton.appendChild(h('span', { lang: 'hi', 'class': 'cc-hi' }, 'जवाब देखें'));
+    var skip = action('Already answered on social media? Just show the answer', function () { reveal('direct_reveal'); }, 'cc-link cc-skip');
+    var controls = h('div', { 'class': 'cc-controls' }, status, revealButton, skip);
+    var result = h('div', { 'class': 'cc-result', 'data-cta-location': 'challenge_solution' });
+
+    function reveal(method) {
+      if (revealed || shown.key !== key) return;
+      revealed = true;
+      shown.mode = 'solution';
+      var data = Object.assign(chosen(), { reveal_method: method,
+        time_to_reveal_seconds: Math.max(0, Math.round((Date.now() - startedAt) / 100) / 10) });
+      cards.forEach(function (b) {
+        var id = b.getAttribute('data-option');
+        b.setAttribute('aria-disabled', 'true');
+        if (id === c.answer) {
+          b.classList.add('cc-answer');
+          b.querySelector('.cc-badge').textContent = 'Answer';
+        } else if (picked && id === picked.id) b.querySelector('.cc-badge').textContent = 'Your pick';
+      });
+      controls.hidden = true;
+      draw();
+      shown.reveal = data;
+      flush();
+      var heading = result.querySelector('h2');
+      heading.focus({ preventScroll: true });
+      result.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function draw() {
+      var right = picked && picked.id === c.answer;
+      var others = list.filter(function (o) { return o !== c; });
+      var next = others[0];
+      var shop = (data.products || {})[c.shopProduct];
+      var explore = next && h('a', { 'class': 'cc-btn cc-full', href: urlFor(next.id, 'puzzle') }, 'Explore another challenge');
+      if (explore) explore.addEventListener('click', function (e) {
+        nextClick(next);
+        if (!modified(e)) { e.preventDefault(); go(next.id, 'puzzle'); }
+      });
+      [
+        h('h2', { tabindex: '-1' }, right ? m.correct : m.other),
+        right && m.correctHi && h('p', { 'class': 'cc-hi', lang: 'hi' }, m.correctHi),
+        h('p', { 'class': 'cc-answerline' }, answer.id + '. ',
+          answer.nameHi && h('span', { lang: 'hi', 'class': 'cc-hi' }, answer.nameHi), ' — ' + answer.name),
+        bilingual('h3', s.title, null),
+        bilingual('p', s.description, null),
+        bilingual('h3', null, s.titleHi),
+        bilingual('p', null, s.descriptionHi),
+        bilingual('p', m.interpretations, m.interpretationsHi, 'cc-small'),
+        h('div', { 'class': 'cc-after' },
+          bilingual('h2', m.after, m.afterHi),
+          explore,
+          shareBlock(c, 'Share this challenge', 'cc-btn2 cc-full'),
+          h('a', { 'class': 'cc-btn2 cc-full', href: '/', 'data-explore': 'solution' }, 'Discover Ziloof'),
+          shop && shop.amazon && h('a', { 'class': 'cc-shop', href: shop.amazon, target: '_blank', rel: 'noopener noreferrer',
+            'data-unverified-listing': true }, 'View Ziloof on Amazon'))
+      ].forEach(function add(n) {
+        if (Array.isArray(n)) n.forEach(add); else if (n) result.appendChild(n);
+      });
+      result.classList.add('cc-open');
+    }
+
+    var intro = h('div', { 'class': 'cc-intro' },
+      h('p', { 'class': 'cc-eyebrow' }, 'Challenge #' + (c.challengeNumber || '')),
+      h('h1', { 'class': 'cc-title', tabindex: '-1' }, c.title),
+      c.titleHi && h('p', { 'class': 'cc-title-hi cc-hi', lang: 'hi' }, c.titleHi),
+      bilingual('p', c.subtitle, c.subtitleHi));
+    var extra = [c.question && h('p', { 'class': 'cc-question' }, c.question),
+      c.challengeImage && picture(c, many(c.challengeImage)[0], c.challengeAlt, { eager: true }),
+      c.audio && h('audio', { controls: true, preload: 'none', src: c.audio })];
+    return [h('article', { 'class': 'cc-wrap cc-quiz' }, intro, extra,
+      h('div', { 'class': 'cc-choices', role: 'group', 'aria-label': 'Answer options' }, cards),
+      controls, result, videoBlock(c)), related(c)];
+  }
+
   // ---- Router ----
   function render(moved) {
-    var at = read(), key = at.id ? at.id + '|' + at.mode : 'directory';
-    if (key === shown.key) return;
+    var at = read();
     var c = Object.prototype.hasOwnProperty.call(byId, at.id) ? byId[at.id] : null;
+    var quiz = !!c && c.format === 'choice';
+    if (quiz) at.mode = 'puzzle'; // #id and ?view=challenge#id both open the unsolved puzzle
+    var key = at.id ? at.id + '|' + at.mode : 'directory';
+    if (key === shown.key) return;
     var same = !!c && shown.id === at.id; // switching between puzzle and solution of one challenge
     shown = { key: key, id: c ? c.id : null, hub: !at.id, mode: at.mode, sentView: same && shown.sentView,
       sentSolution: same && shown.sentSolution };
 
     if (zoom.open) zoom.close();
     app.textContent = '';
-    if (c) challenge(c, at.mode, key).forEach(function (n) { if (n) app.appendChild(n); });
+    if (c) (quiz ? choice(c) : challenge(c, at.mode, key)).forEach(function (n) { if (n) app.appendChild(n); });
     else {
       if (at.id) {
         var link = h('a', { 'class': 'cc-btn', href: '/challenges/' }, 'See available challenges');
@@ -388,7 +538,7 @@
       app.appendChild(directory(at.id ? 'h2' : 'h1'));
     }
     app.setAttribute('aria-busy', 'false');
-    document.title = (c ? c.title + (at.mode === 'solution' ? ': solution' : '') + ' | ' : '') + 'The Ziloof Challenge Club';
+    document.title = (c ? c.title + (at.mode === 'solution' && !quiz ? ': solution' : '') + ' | ' : '') + 'The Ziloof Challenge Club';
     flush();
     if (moved) {
       window.scrollTo({ top: 0, behavior: 'instant' });

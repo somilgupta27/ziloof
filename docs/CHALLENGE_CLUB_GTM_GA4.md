@@ -15,6 +15,9 @@ Base setup and consent: `ANALYTICS_SETUP.md`. Nothing is sent unless the visitor
 | challenge_retry | "Try the original challenge again" | |
 | challenge_explore_click | Discover Ziloof, Explore Ziloof, logo or ziloof.com | cta_location, destination |
 | challenge_directory_view | Challenge list displayed | |
+| challenge_answer_select | Ingredient chosen or changed (choice puzzles) | selected_option, selected_ingredient, is_correct |
+| challenge_next_click | Another challenge opened from a challenge | next_challenge_id, destination |
+| challenge_video_start / _complete | Optional video played / finished, once per visit to the puzzle | |
 | marketplace_click | Amazon or Blinkit (existing event, sent once) | marketplace, product_id, cta_location `challenge_product_card` |
 
 Shared parameters: `challenge_id`, `challenge_title`, `challenge_type`, `challenge_mode` (`solution`, `puzzle`),
@@ -27,17 +30,40 @@ This replaces the earlier event names (`challenge_hub_view`, `challenge_homepage
 `challenge_amazon_click`, `challenge_blinkit_click`, `challenge_solution_click`, `challenge_next_click`).
 The site no longer sends them.
 
+## Choice puzzles
+- The brief's `challenge_solution_reveal` is the existing `challenge_solution_view`; for choice puzzles it adds
+  `selected_option`, `selected_ingredient`, `is_correct`, `reveal_method` and `time_to_reveal_seconds` (a number).
+- The brief's `challenge_brand_click` is the existing `challenge_explore_click`.
+- `share_method` is `native_share` or `copy_link`; Sarson Singh keeps `native`.
+- Every challenge event also carries `challenge_number` and `placement` (`challenge_club`).
+
+Extra GA4 definitions: event-scoped dimensions `selected_option`, `selected_ingredient`, `is_correct`,
+`reveal_method`, `challenge_number`, `next_challenge_id`; custom metric `time_to_reveal_seconds` (unit: seconds).
+`share_method`, `challenge_id` and `challenge_type` are listed below.
+
+Measures (filter `challenge_id` = `odd-ingredient-01`, count users):
+| Measure | Calculation |
+|---|---|
+| Answer distribution | challenge_solution_view by `selected_option`, reveal_method = answer_selected |
+| Correct-answer % | is_correct = true / all with reveal_method = answer_selected |
+| Reveal rate | challenge_solution_view / challenge_view |
+| Average time to reveal | sum of time_to_reveal_seconds / challenge_solution_view count |
+| Share rate | challenge_share / challenge_view |
+| Other challenges | challenge_next_click / challenge_view |
+| Homepage and marketplace click-through | challenge_explore_click, marketplace_click / challenge_view |
+| Traffic by platform | Session source / medium, campaign `challenge_02` |
+
 ## GTM
 1. Admin > Export container (backup).
 2. Admin > Import container > `gtm/ziloof-gtm-import.json` > your workspace > **Merge** > **Rename conflicting**.
-   With only your base tag present, expect 6 tags, 6 triggers, 24 variables. The file is not import-tested.
+   With only your base tag present, expect 7 tags, 7 triggers, 36 variables. The file is not import-tested.
    **If you already imported an earlier version,** choose **Overwrite conflicting** instead, check the preview
    shows your base tag unchanged, then delete Data Layer variables nothing uses any more.
 3. Set `CONST – GA4 Measurement ID` to the base tag's ID and unpause the six event tags.
 4. What it contains for this page: variables `DLV – Challenge Id`, `Challenge Title`, `Challenge Type`,
    `Challenge Mode`, `Page Section`, `Poll Response`, `Share Method`, `Share Target`, `Destination`, `Product Id`;
    trigger `CE – Challenge Club` (custom event regex
-   `^challenge_(view|solution_view|image_zoom|poll_response|share_click|share|retry|explore_click|directory_view)$`,
+   `^challenge_(view|solution_view|image_zoom|poll_response|share_click|share|retry|explore_click|directory_view|answer_select|next_click|video_start|video_complete)$`,
    hostname ziloof.com); and one tag `GA4 – Challenge Club` named `{{Event}}`.
 5. Preview on https://ziloof.com/challenges/#sarson-singh-01, press Accept, try each action. Each should fire one
    tag once, with one `page_view`. Then repeat with Reject: no tags. Publish only when both pass.

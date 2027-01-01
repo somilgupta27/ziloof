@@ -1,5 +1,5 @@
 // Ziloof analytics: consent banner, Google Tag Manager loader and event tracking.
-// Every page needs only: <script src="/js/analytics.js?v=6" defer></script>
+// Every page needs only: <script src="/js/analytics.js?v=7" defer></script>
 // Setup, event list and testing: ANALYTICS_SETUP.md
 (function () {
   'use strict';
@@ -12,7 +12,9 @@
     'product_group_id', 'cta_location', 'social_network', 'question', 'form_name',
     'challenge_id', 'challenge_title', 'challenge_type', 'challenge_mode', 'page_section', 'poll_response',
     'share_method', 'share_target', 'destination', 'product_id',
-    'celebration_id', 'celebration_theme', 'dismiss_method', 'page_type'];
+    'celebration_id', 'celebration_theme', 'dismiss_method', 'page_type',
+    'challenge_number', 'selected_option', 'selected_ingredient', 'is_correct', 'reveal_method',
+    'time_to_reveal_seconds', 'next_challenge_id', 'placement'];
 
   var PAGE_TYPES = { '': 'home', 'why-single-pressed-mustard-oil': 'education', privacy: 'privacy', challenges: 'challenge' };
   var pageType = PAGE_TYPES[location.pathname.split('/')[1].replace(/\.html$/, '').replace(/^index$/, '')] || 'other';

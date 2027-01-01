@@ -65,11 +65,29 @@ The product wording mentions Sarson Singh: add a second product entry for challe
 A replaced picture needs a new file name (`solution-v2.webp`), because images are cached for a year.
 After editing `js/challenges.js` or `css/challenges.css`, raise the `?v=` number in `challenges/index.html`.
 
-## Other challenge types
-Picture puzzles, spot-the-difference and riddles with a written answer work now. For a riddle, use
-`"type": "riddle"`, a `question`, and `solution.title` / `solution.description`, with no pictures.
-Answer-picking quizzes that mark you right or wrong are not built; they need new code.
-The poll only records an opinion.
+## Choice puzzles (odd one out, guess the spice, three ingredients one dish, kitchen sound, regional cuisine)
+Set `"format": "choice"`. Copy the `odd-ingredient-01` entry and its category in `data/challenges.json`.
+No code change is needed.
+
+1. Add pictures (square, about 640 px, WebP) in `assets/challenges/<id>/`.
+2. Add one entry with `"status": "draft"`: a new `id`, `challengeNumber`, `title`, `titleHi`, `publishedDate`.
+3. Fill `options` (`id` A-D, `value` for analytics, `name`, `nameHi`, `image`, `alt`) and set `answer` to one `id`.
+4. Fill `solution` (`title`, `titleHi`, `description`, `descriptionHi`) and `sharing` (`text`, `campaign`).
+   The share text must not give the answer away.
+5. Optional: `question`, `challengeImage` (with `challengeAlt`), `audio` (a sound file), `video` (`src`, `poster`),
+   `relatedIds`, `thumbnail`, `shopProduct`, `messages`, `analytics`.
+6. Set `"status": "published"` and run `python3 tools/check_challenges.py`.
+
+Visitors always see the unsolved puzzle first, from `#id` or `?view=challenge#id`.
+Use a category per puzzle kind and change its `type` (for example `guess_the_spice`) so reports can tell them apart.
+A puzzle with three clue ingredients uses `question` or `challengeImage` for the clues and `options` for the dishes.
+
+## Challenge #02 media
+`python3 tools/prepare_challenge_images.py "Four Walnut Bowls of Whole Spices.png"` remakes the pictures.
+The video is `challenge.mp4` with `video-poster.webp` in the same folder. Give a replaced file a new name.
+
+## Other types
+Picture puzzles, spot-the-difference and written riddles use the original format above.
 
 ## Social links
 `?` parts always come before `#`. For the puzzle, start with `view=challenge&`.

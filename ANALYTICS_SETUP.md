@@ -94,7 +94,7 @@ GTM only on the live hostnames after consent, so the tag needs no hostname trigg
 ### 2. Import (not yet import-tested)
 1. Admin > Export container, as a backup.
 2. Admin > Import container > `gtm/ziloof-gtm-import.json` > **your current workspace** (so the existing tag stays) > **Merge** > **Rename conflicting**. Never Overwrite.
-3. The preview of changes should show 7 tags, 7 triggers and 28 variables added, nothing modified or deleted.
+3. The preview of changes should show 7 tags, 7 triggers and 36 variables added, nothing modified or deleted.
 4. Variables > `CONST – GA4 Measurement ID`: enter the same ID as the base tag.
 5. The seven event tags arrive paused. Unpause them.
 
